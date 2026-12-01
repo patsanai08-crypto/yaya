@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบแจ้งซ่อมอาคารสถานที่สถานศึกษา | School Facility Desk</title>
+<script>(function(){try{var t=localStorage.getItem('ta-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="teal-admin.css">
+<style>
+/* ---- app additions: tokens only ---- */
+html, body { height: 100%; }
+.fx-hide { display: none !important; }
+.fx-menu-btn { display: none; }
+@media (max-width: 960px) { .fx-menu-btn { display: inline-flex; } .ta-user__text { display: none; } .ta-topbar { padding: 0 var(--space-3); gap: var(--space-2); } }
+@media (min-width: 721px) { .show-sm { display: none; } }
+@media (max-width: 720px) { .hide-sm { display: none; } .ta-table .fx-title-cell { max-width: 200px; white-space: normal; } .ta-table .ta-cell-sub { max-width: 200px; } .ta-table td { padding-top: 8px; padding-bottom: 8px; } .ta-topbar__search .ta-kbd { display: none; } }
+.ta-nav__item { user-select: none; }
+.fx-role { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-2); }
+.fx-role .ta-select { height: var(--control-sm); font-size: 14px; }
+.fx-role__label { font-size: 12px; color: var(--ink-muted); }
+.fx-mode { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-subtle); padding: 0 4px 8px; }
+.fx-page { max-width: 1240px; margin: 0 auto; }
+.fx-section-title { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0; }
+.fx-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .fx-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .fx-cats { grid-template-columns: 1fr; } }
+.fx-cat { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; text-align: left; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-cat:hover { border-color: var(--primary); background: var(--surface-subtle); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); }
+.fx-cat.is-selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--primary); }
+.fx-cat-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--surface-subtle); color: var(--ink-muted); flex: none; transition: all 0.15s; }
+.fx-cat:hover .fx-cat-icon { background: var(--primary-soft); color: var(--primary); }
+.fx-cat.is-selected .fx-cat-icon { background: var(--primary); color: #fff; }
+.fx-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.fx-form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-span-2 { grid-column: span 2; } .fx-span-3 { grid-column: 1 / -1; }
+@media (max-width: 720px) { .fx-form-grid, .fx-form-grid--2 { grid-template-columns: 1fr; } .fx-span-2 { grid-column: auto; } }
+.fx-input-16 .ta-input, .fx-input-16 .ta-select, .fx-input-16 .ta-textarea { font-size: 16px; }
+.fx-photo { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.fx-photo img { width: 96px; height: 72px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); }
+.fx-photo-lg { display: block; max-width: 100%; max-height: 280px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+.fx-file { position: relative; overflow: hidden; }
+.fx-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fx-route { display: flex; align-items: center; gap: var(--space-3); padding: 12px var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); font-size: 14px; }
+.fx-route b { color: var(--ink); font-weight: 600; }
+.fx-flow { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+.fx-flow li { display: flex; gap: var(--space-3); }
+.fx-flow__n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border-strong); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--primary-ink); flex: none; background: var(--primary-soft); }
+.fx-flow b { color: var(--ink); font-weight: 600; display: block; }
+.fx-title-cell { font-weight: 600; max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-table tbody tr { cursor: pointer; }
+.fx-empty-row td { cursor: default; }
+/* steps */
+.fx-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: var(--space-2) 0 var(--space-4); }
+.fx-step { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 18px; color: var(--ink-subtle); }
+.fx-step__bar { height: 4px; border-radius: var(--radius-full); background: var(--surface-sunken); }
+.fx-step.is-done .fx-step__bar { background: var(--primary); }
+.fx-step.is-done { color: var(--ink-muted); }
+.fx-step.is-current { color: var(--primary-ink); font-weight: 600; }
+.fx-step.is-current .fx-step__bar { background: var(--primary); }
+.fx-steps.is-rejected .fx-step__bar { background: var(--surface-sunken); }
+/* timeline */
+.fx-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fx-tl { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.fx-tl:not(:last-child)::before { content: ""; position: absolute; left: 3.5px; top: 14px; bottom: 0; width: 1px; background: var(--border); }
+.fx-tl .ta-dot { margin-top: 8px; }
+.fx-tl__text { font-size: 14px; line-height: 22px; color: var(--ink); font-weight: 500; }
+.fx-tl__meta { font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--ink-subtle); }
+.fx-tl__note { font-size: 13.5px; line-height: 21px; color: var(--ink-muted); margin-top: 2px; white-space: pre-wrap; }
+/* modal */
+.fx-modal { width: min(1040px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; }
+.fx-modal .ta-modal__body { overflow: auto; color: var(--ink); padding-top: var(--space-4); }
+.fx-modal .ta-modal__header { padding-bottom: var(--space-4); border-bottom: 1px solid var(--border); }
+.fx-modal .ta-modal__footer { flex-wrap: wrap; }
+.fx-detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-5); align-items: start; }
+@media (max-width: 900px) { .fx-detail { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .ta-overlay { padding: 0; align-items: end; } .fx-modal { max-height: 94vh; border-radius: var(--radius-xl) var(--radius-xl) 0 0; } .fx-modal .ta-modal__header, .fx-modal .ta-modal__body, .fx-modal .ta-modal__footer { padding-left: var(--space-4); padding-right: var(--space-4); } .fx-modal .ta-modal__footer .ta-btn { flex: 1; } }
+.fx-desc { font-size: 15px; line-height: 24px; white-space: pre-wrap; margin: 0; }
+.fx-meta-line { font-size: 13px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.fx-meta-line svg.lucide { width: 14px; height: 14px; }
+.fx-code { font-family: var(--font-mono); font-size: 13px; color: var(--ink-subtle); }
+/* materials */
+.fx-mat { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fx-mat th { text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-subtle); padding: 8px 8px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); white-space: nowrap; }
+.fx-mat td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.fx-mat .ta-num { text-align: right; font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fx-mat .ta-input { height: var(--control-sm); font-size: 14px; padding: 0 8px; }
+.fx-mat .ta-input.ta-num { text-align: right; font-family: var(--font-mono); }
+.fx-mat .w-qty { width: 76px; } .fx-mat .w-price { width: 110px; } .fx-mat .w-unit { width: 72px; }
+.fx-mat-wrap { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: auto; }
+.fx-totals { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-4); padding: 12px var(--space-4); font-size: 14px; background: var(--surface-subtle); border-top: 1px solid var(--border); }
+.fx-totals dt { color: var(--ink-muted); text-align: right; }
+.fx-totals dd { margin: 0; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-width: 120px; }
+.fx-totals .is-total { color: var(--ink); font-weight: 600; font-size: 15px; }
+.fx-totals .is-total + dd { font-weight: 600; font-size: 15px; color: var(--ink); }
+.fx-mat-add { display: flex; gap: var(--space-2); padding: 10px var(--space-3); border-top: 1px solid var(--border); flex-wrap: wrap; }
+.fx-mat-add .ta-select { flex: 1; min-width: 220px; height: var(--control-sm); font-size: 14px; }
+/* action panel */
+.fx-action { border: 1px solid var(--primary-soft-border); background: var(--primary-soft); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+.fx-action__title { font-weight: 600; color: var(--primary-ink); display: flex; align-items: center; gap: 8px; }
+.fx-action .ta-input, .fx-action .ta-select, .fx-action .ta-textarea { background: var(--surface); }
+.fx-stars { display: flex; gap: 4px; }
+.fx-star { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--ink-subtle); cursor: pointer; }
+.fx-star.is-on { color: var(--warning); border-color: var(--warning); }
+.fx-star.is-on svg.lucide { fill: currentColor; }
+/* notifications */
+.fx-pop { position: fixed; top: calc(var(--topbar-height) - 4px); right: var(--space-4); width: min(400px, calc(100vw - 24px)); max-height: 70vh; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); z-index: 70; }
+.fx-pop__head { display: flex; align-items: center; justify-content: space-between; padding: 12px var(--space-4); border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+.fx-pop .ta-list-item { padding: 12px var(--space-4); }
+.fx-pop .ta-list-item.is-unread { background: var(--surface-subtle); }
+.fx-pop .ta-list-item.is-unread .ta-list-item__title::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); margin-left: 6px; vertical-align: middle; }
+.ta-bell:not(.has-unread)::after { display: none; }
+.fx-bell-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; font-size: 10px; }
+.ta-bell.has-unread::after { display: none; }
+.fx-list-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.fx-list-card .ta-list-item:last-child { border-bottom: 0; }
+.fx-dept-name { display: flex; align-items: center; gap: 8px; }
+.fx-dept-name svg.lucide { width: 16px; height: 16px; color: var(--ink-subtle); }
+.fx-catalog-input { height: var(--control-sm) !important; width: 110px; text-align: right; font-family: var(--font-mono) !important; font-size: 13.5px !important; }
+.fx-loading { padding: var(--space-12); text-align: center; color: var(--ink-muted); }
+
+/* ================= Custom Polish & School Design ================= */
+:root {
+  --fx-primary-grad: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+  --fx-hero-grad: linear-gradient(135deg, rgba(13, 148, 136, 0.09) 0%, rgba(16, 185, 129, 0.06) 50%, rgba(59, 130, 246, 0.07) 100%);
+  --fx-hero-grad-dark: linear-gradient(135deg, rgba(20, 48, 45, 0.7) 0%, rgba(19, 48, 31, 0.5) 50%, rgba(20, 35, 56, 0.5) 100%);
+}
+
+.ta-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--fx-primary-grad) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+}
+.ta-brand__mark svg.lucide {
+  width: 20px;
+  height: 20px;
+}
+.ta-brand__name {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.ta-brand__sub {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.ta-topbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+[data-theme="dark"] .ta-topbar {
+  background: rgba(21, 28, 27, 0.88);
+}
+
+.ta-nav__item {
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: var(--radius-md);
+  margin-bottom: 2px;
+}
+.ta-nav__item:hover {
+  background: var(--surface-subtle);
+  transform: translateX(3px);
+  color: var(--ink);
+}
+.ta-nav__item.is-active {
+  background: var(--primary-soft) !important;
+  color: var(--primary-ink) !important;
+  font-weight: 600;
+  box-shadow: inset 3.5px 0 0 var(--primary);
+}
+
+/* Hero Welcome Banner */
+.fx-hero-banner {
+  background: var(--fx-hero-grad);
+  border: 1px solid var(--primary-soft-border);
+  border-radius: var(--radius-xl);
+  padding: 22px 26px;
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(13, 148, 136, 0.08);
+}
+[data-theme="dark"] .fx-hero-banner {
+  background: var(--fx-hero-grad-dark);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+}
+.fx-hero-banner::after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  top: -25px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+.fx-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+.fx-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-ink);
+  background: var(--surface);
+  border: 1px solid var(--primary-soft-border);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+.fx-hero-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin: 0;
+  color: var(--ink);
+}
+.fx-hero-desc {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fx-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+/* Stat Cards Polish */
+.ta-stat {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+.ta-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-soft-border);
+}
+.ta-stat__top svg.lucide {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+.ta-stat:nth-child(1) .ta-stat__top svg.lucide { background: var(--info-soft); color: var(--info); }
+.ta-stat:nth-child(2) .ta-stat__top svg.lucide { background: var(--warning-soft); color: var(--warning); }
+.ta-stat:nth-child(3) .ta-stat__top svg.lucide { background: var(--success-soft); color: var(--success); }
+.ta-stat:nth-child(4) .ta-stat__top svg.lucide { background: var(--primary-soft); color: var(--primary); }
+
+/* Student Identity Badge & Cards */
+.fx-student-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  border: 1px solid var(--primary-soft-border);
+}
+.fx-student-tag-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-soft-border);
+  border-radius: var(--radius-md);
+  color: var(--primary-ink);
+  font-size: 14px;
+}
+.fx-student-tag-banner b {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* Topbar user box */
+.fx-student-user {
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: var(--radius-lg);
+  padding: 4px 10px 4px 6px;
+  border: 1px solid transparent;
+}
+.fx-student-user:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+/* ================= BACKGROUND SCROLL FREEZE & STABILITY ================= */
+html, body {
+  scrollbar-gutter: stable;
+}
+.ta-app__main {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+body.fx-modal-open {
+  overflow: hidden !important;
+}
+body.fx-modal-open .ta-app__main {
+  overflow: hidden !important;
+}
+#modalRoot, #popRoot, #loginRoot, #profileRoot {
+  pointer-events: auto !important;
+}
+
+/* ================= SMOOTH UI OPEN/CLOSE ANIMATIONS ================= */
+.ta-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: rgba(8, 18, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fxOverlayIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overscroll-behavior: contain;
+}
+.ta-overlay.is-closing {
+  animation: fxOverlayOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  pointer-events: none;
+}
+
+.ta-modal {
+  animation: fxModalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+.ta-overlay.is-closing .ta-modal,
+.ta-modal.is-closing {
+  animation: fxModalOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes fxOverlayIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+@keyframes fxOverlayOut {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes fxModalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+    filter: blur(4px);
+  }
+  60% {
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+@keyframes fxModalOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    filter: blur(2px);
+  }
+}
+
+/* Notification Popover Animation */
+.fx-pop {
+  position: fixed;
+  top: calc(var(--topbar-height) - 4px);
+  right: var(--space-4);
+  width: min(400px, calc(100vw - 24px));
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.25);
+  z-index: 70;
+  animation: fxPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top right;
+  overscroll-behavior: contain;
+}
+.fx-pop.is-closing {
+  animation: fxPopOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  pointer-events: none;
+}
+@keyframes fxPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+@keyframes fxPopOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    filter: blur(2px);
+  }
+}
+
+/* Page switch transition */
+.fx-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  animation: fxPageEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fxPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fxShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.fx-shake {
+  animation: fxShake 0.4s ease-in-out;
+}
+
+/* ================= UPGRADED LOGIN MODAL (11 Digits - Uthai Thani Technical College) ================= */
+.fx-login-overlay {
+  z-index: 100;
+  background: rgba(6, 16, 14, 0.76);
+}
+.fx-login-modal {
+  width: min(540px, 100%);
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(13, 148, 136, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+.fx-login-modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--fx-primary-grad);
+  z-index: 6;
+}
+
+/* College Banner & Custom Photo in Login Modal */
+.fx-college-banner {
+  position: relative;
+  width: 100%;
+  min-height: 124px;
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 45%, #042f2e 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 20px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+.fx-college-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+.fx-college-banner:hover .fx-college-bg-img {
+  transform: scale(1.04);
+  opacity: 0.55;
+}
+.fx-college-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 47, 46, 0.2) 0%, rgba(4, 47, 46, 0.88) 100%);
+  pointer-events: none;
+}
+.fx-college-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fx-college-logo-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  flex: none;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-college-banner:hover .fx-college-logo-wrap {
+  transform: scale(1.05);
+}
+.fx-college-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fx-college-logo-wrap svg {
+  color: #0f766e;
+  width: 26px;
+  height: 26px;
+}
+.fx-college-title-block {
+  color: #fff;
+}
+.fx-college-name-th {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.fx-college-name-en {
+  font-size: 11px;
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.fx-college-photo-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fx-college-photo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+.fx-college-photo-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.fx-college-reset-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.fx-college-reset-photo:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  transform: rotate(-45deg);
+}
+.fx-college-banner .fx-login-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  z-index: 5;
+  transition: all 0.15s ease;
+}
+.fx-college-banner .fx-login-close:hover {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: rgba(239, 68, 68, 0.9);
+  color: #fff;
+}
+
+.fx-login-subheader {
+  padding: 16px 24px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.fx-login-subheader-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 6px;
+  border: 1px solid var(--primary-soft-border);
+}
+.fx-login-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  margin: 0 0 4px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.fx-login-subtitle {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Login Tabs (Student vs Admin) */
+.fx-login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  margin: 14px 24px 0;
+}
+.fx-login-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+.fx-login-tab svg {
+  width: 15px;
+  height: 15px;
+}
+.fx-login-tab:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] .fx-login-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.fx-login-tab.is-active {
+  background: var(--surface);
+  color: var(--primary-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-color: var(--border);
+}
+.fx-login-tab.is-active svg {
+  color: var(--primary);
+}
+.fx-login-tab--admin.is-active {
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+}
+[data-theme="dark"] .fx-login-tab--admin.is-active {
+  background: rgba(217, 119, 6, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.fx-login-tab--admin.is-active svg {
+  color: #d97706;
+}
+[data-theme="dark"] .fx-login-tab--admin.is-active svg {
+  color: #fbbf24;
+}
+
+/* Admin Login Card */
+.fx-admin-login-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+.fx-admin-banner-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.fx-admin-banner-notice svg {
+  color: #d97706;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+.fx-admin-quick-fill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-top: 6px;
+}
+.fx-admin-quick-fill:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  transform: translateY(-1px);
+}
+
+.fx-login-body {
+  padding: 18px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100vh - 180px);
+}
+
+/* 11 Digits Hero Input Card */
+.fx-hero-id-card {
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px 14px;
+  margin-top: 4px;
+  transition: all 0.2s ease;
+}
+.fx-hero-id-card:focus-within {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15), 0 4px 14px rgba(13, 148, 136, 0.08);
+}
+.fx-id-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fx-id-icon {
+  position: absolute;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+  pointer-events: none;
+}
+.fx-id-input {
+  width: 100% !important;
+  padding-left: 36px !important;
+  padding-right: 32px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  height: 44px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.fx-id-input::placeholder {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--ink-subtle);
+}
+.fx-id-clear-btn {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.fx-id-clear-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.fx-id-clear-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.fx-digit-pills {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+.fx-pill-dot {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-pill-dot.is-active {
+  background: var(--primary);
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.45);
+  transform: scaleY(1.15);
+}
+.fx-pill-dot.is-complete {
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.45);
+}
+.fx-digit-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  transition: all 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fx-digit-counter.is-typing {
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+  border-color: var(--primary-soft-border);
+}
+.fx-digit-counter.is-complete {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: var(--success);
+  font-weight: 700;
+}
+.fx-student-match-banner {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: fxSlideUp 0.2s ease-out;
+}
+.fx-student-match-banner svg.lucide {
+  color: var(--success);
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.fx-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fx-field-icon {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+.fx-input-icon-wrap .ta-input {
+  padding-left: 42px;
+}
+
+/* Quick Select Student Cards */
+.fx-demo-section {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.fx-demo-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.fx-demo-title-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fx-demo-title-left svg.lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+.fx-demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 500px) {
+  .fx-demo-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.fx-student-card-pick {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+}
+.fx-student-card-pick:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);
+}
+.fx-student-card-pick.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1.5px var(--primary);
+}
+.fx-card-pick-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fx-card-pick-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: 700;
+  font-size: 10.5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.fx-student-card-pick:hover .fx-card-pick-avatar {
+  background: var(--primary);
+  color: #fff;
+}
+.fx-card-pick-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fx-card-pick-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.fx-card-pick-tag {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+/* Student Profile Modal (Digital Student Card) */
+.fx-profile-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.fx-profile-card__header {
+  background: var(--fx-primary-grad);
+  color: #fff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fx-profile-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+.fx-profile-card__body {
+  padding: 16px 20px;
+  background: var(--surface);
+}
+
+/* Custom Logout Buttons - Always Clear & Visible (No Hover Required) */
+.fx-btn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: #fee2e2;
+  color: #dc2626 !important;
+  border: 1.5px solid #fca5a5;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
+  text-decoration: none;
+}
+.fx-btn-logout svg {
+  color: #dc2626 !important;
+  stroke: #dc2626 !important;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.fx-btn-logout:hover {
+  background: #dc2626;
+  color: #ffffff !important;
+  border-color: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+}
+.fx-btn-logout:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+[data-theme="dark"] .fx-btn-logout {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+[data-theme="dark"] .fx-btn-logout svg {
+  color: #fca5a5 !important;
+  stroke: #fca5a5 !important;
+}
+[data-theme="dark"] .fx-btn-logout:hover {
+  background: #dc2626;
+  color: #ffffff !important;
+  border-color: #ef4444;
+}
+[data-theme="dark"] .fx-btn-logout:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Header Top Quick Logout Button */
+.fx-top-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: #fee2e2;
+  color: #b91c1c !important;
+  border: 1px solid #fca5a5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  text-decoration: none;
+}
+.fx-top-logout-btn svg {
+  color: #b91c1c !important;
+  stroke: #b91c1c !important;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.fx-top-logout-btn:hover {
+  background: #dc2626;
+  color: #ffffff !important;
+  border-color: #dc2626;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+.fx-top-logout-btn:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+[data-theme="dark"] .fx-top-logout-btn {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+[data-theme="dark"] .fx-top-logout-btn svg {
+  color: #fca5a5 !important;
+  stroke: #fca5a5 !important;
+}
+[data-theme="dark"] .fx-top-logout-btn:hover {
+  background: #dc2626;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .fx-top-logout-btn:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Quick Response Note Template Pills for Admin */
+.fx-template-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.fx-template-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.fx-template-pill:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  transform: translateY(-1px);
+}
+.fx-template-pill svg {
+  width: 11px;
+  height: 11px;
+}
+</style>
+</head>
+<body>
+<div class="ta-app" id="app">
+  <aside class="ta-sidebar">
+    <div class="ta-sidebar__brand">
+      <span class="ta-brand__mark" id="brandMark"><i data-lucide="building-2"></i></span>
+      <div class="ta-brand__text">
+        <div class="ta-brand__name">วิทยาลัยเทคนิคอุทัยธานี</div>
+        <div class="ta-brand__sub">Online Facility Desk</div>
+      </div>
+    </div>
+    <nav class="ta-nav" id="nav"></nav>
+    <div class="ta-sidebar__footer">
+      <div class="fx-mode" id="modeLine"><span class="ta-dot"></span><span>กำลังเชื่อมต่อข้อมูล…</span></div>
+      <div class="ta-sidebar__card fx-role">
+        <label class="fx-role__label" for="roleSel">ใช้งานในบทบาท</label>
+        <select class="ta-select" id="roleSel"></select>
+      </div>
+      <button class="ta-sidebar__collapse"><i data-lucide="chevrons-left"></i><span>ย่อแถบข้าง</span></button>
+    </div>
+  </aside>
+  <header class="ta-topbar">
+    <button class="ta-btn ta-btn--ghost ta-btn--icon fx-menu-btn" data-sidebar-toggle aria-label="เปิดเมนู"><i data-lucide="menu"></i></button>
+    <div class="ta-topbar__search ta-search"><i data-lucide="search"></i><input class="ta-input" id="q" placeholder="ค้นหาเลขที่, เรื่อง, สถานที่…" autocomplete="off"><span class="ta-kbd">⌘K</span></div>
+    <div class="ta-topbar__actions">
+      <button class="ta-btn ta-btn--ghost ta-btn--icon" data-theme-toggle aria-label="สลับโหมดมืด"><i data-lucide="moon"></i></button>
+      <button class="ta-btn ta-btn--ghost ta-btn--icon ta-bell" id="bell" aria-label="การแจ้งเตือน"><i data-lucide="bell"></i></button>
+      <div id="authSlot"></div>
+    </div>
+  </header>
+  <main class="ta-app__main"><div class="fx-page" id="view"><div class="fx-loading">กำลังโหลด…</div></div></main>
+</div>
+<div id="modalRoot"></div>
+<div id="popRoot"></div>
+<div id="loginRoot"></div>
+<div id="profileRoot"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="teal-admin.js"></script>
+<script>
+(function () {
+'use strict';
+/* ================= config ================= */
+const DEPTS = {
+  building: { name: 'งานอาคารสถานที่', icon: 'building-2' },
+  elec:     { name: 'แผนกไฟฟ้า', icon: 'zap' },
+  plumb:    { name: 'แผนกประปา', icon: 'droplets' },
+  hvac:     { name: 'แผนกเครื่องปรับอากาศ', icon: 'air-vent' },
+  it:       { name: 'แผนก IT และโสตฯ', icon: 'monitor' },
+  ground:   { name: 'งานภูมิทัศน์และทำความสะอาด', icon: 'trees' }
+};
+const CATS = [
+  { id: 'door', name: 'ประตู หน้าต่าง กุญแจ', dept: 'building', icon: 'door-closed' },
+  { id: 'furniture', name: 'โต๊ะ เก้าอี้ เฟอร์นิเจอร์', dept: 'building', icon: 'armchair' },
+  { id: 'structure', name: 'ผนัง ฝ้า พื้น หลังคา', dept: 'building', icon: 'brick-wall' },
+  { id: 'electric', name: 'ไฟฟ้า หลอดไฟ ปลั๊ก', dept: 'elec', icon: 'lightbulb' },
+  { id: 'plumbing', name: 'ประปา ก๊อกน้ำ สุขภัณฑ์', dept: 'plumb', icon: 'droplets' },
+  { id: 'aircon', name: 'แอร์ พัดลม', dept: 'hvac', icon: 'air-vent' },
+  { id: 'it', name: 'คอมพิวเตอร์ เครือข่าย โปรเจกเตอร์', dept: 'it', icon: 'monitor' },
+  { id: 'ground', name: 'สวน ภูมิทัศน์ ความสะอาด', dept: 'ground', icon: 'trees' },
+  { id: 'other', name: 'อื่น ๆ', dept: 'building', icon: 'wrench' }
+];
+const BUILDINGS = ['อาคาร 1 สำนักงาน', 'อาคาร 2 เรียนรวม', 'อาคาร 3 ปฏิบัติการ', 'อาคาร 4 หอประชุม', 'อาคาร 5 หอพัก', 'พื้นที่ภายนอก / ลานจอดรถ'];
+const PRIORITY = {
+  normal: { label: 'ปกติ', tone: '' },
+  high:   { label: 'เร่งด่วน', tone: 'warning' },
+  urgent: { label: 'ด่วนมาก', tone: 'danger' }
+};
+const STATUS = {
+  new:          { label: 'รอตรวจสอบ', tone: 'info', step: 0 },
+  assigned:     { label: 'ส่งต่อแผนกแล้ว', tone: 'primary', step: 1 },
+  in_progress:  { label: 'กำลังซ่อม', tone: 'warning', step: 2 },
+  wait_approve: { label: 'รออนุมัติจัดซื้อ', tone: 'accent', step: 2 },
+  purchasing:   { label: 'กำลังจัดซื้อวัสดุ', tone: 'accent', step: 2 },
+  done:         { label: 'ซ่อมเสร็จ รอยืนยัน', tone: 'success', step: 3 },
+  closed:       { label: 'ปิดงานแล้ว', tone: '', step: 4 },
+  rejected:     { label: 'ยกเลิก', tone: 'danger', step: -1 }
+};
+const STEPS = ['แจ้งซ่อม', 'รับเรื่อง/ส่งต่อ', 'กำลังซ่อม', 'ซ่อมเสร็จ', 'ปิดงาน'];
+const ACTIVE = ['assigned', 'in_progress', 'wait_approve', 'purchasing'];
+const DEFAULT_CATALOG = [
+  ['building','บานพับประตูสแตนเลส 4 นิ้ว','คู่',120],['building','ลูกบิดประตูสแตนเลส','ชุด',450],['building','โช้คอัพประตู','ชุด',850],['building','กลอนประตู 6 นิ้ว','อัน',95],['building','กุญแจคล้อง 50 มม.','ลูก',180],['building','แผ่นยิปซัมบอร์ด 9 มม.','แผ่น',165],['building','สีน้ำอะครีลิก 3.785 ลิตร','แกลลอน',650],['building','ซิลิโคนยาแนว','หลอด',120],['building','สกรูพร้อมพุก (50 ตัว)','ถุง',60],['building','ล้อเก้าอี้สำนักงาน (5 ล้อ)','ชุด',350],
+  ['elec','หลอด LED T8 18W','หลอด',85],['elec','หลอด LED Bulb 9W','หลอด',65],['elec','โคมไฟ LED ตะแกรง 60x60','ชุด',1250],['elec','สวิตช์ไฟ 1 ทาง','ตัว',45],['elec','เต้ารับคู่มีกราวด์','ตัว',95],['elec','เบรกเกอร์ลูกย่อย 16A','ตัว',180],['elec','สายไฟ VAF 2x2.5 (50 ม.)','ม้วน',1450],['elec','เทปพันสายไฟ','ม้วน',25],
+  ['plumb','ก๊อกน้ำอ่างล้างหน้า','ตัว',380],['plumb','สายน้ำดี 16 นิ้ว','เส้น',90],['plumb','ชุดลูกลอยชักโครก','ชุด',320],['plumb','ฝารองนั่งชักโครก','ชุด',450],['plumb','ท่อ PVC 1/2 นิ้ว (4 ม.)','เส้น',75],['plumb','ข้อต่อ PVC 1/2 นิ้ว','ตัว',10],['plumb','วาล์วน้ำ 1/2 นิ้ว','ตัว',160],['plumb','เทปพันเกลียว','ม้วน',15],
+  ['hvac','น้ำยาแอร์ R32','กก.',450],['hvac','คาปาซิเตอร์แอร์ 35uF','ตัว',280],['hvac','แผ่นกรองอากาศแอร์','แผ่น',150],['hvac','ล้างแอร์ (ต่อเครื่อง)','เครื่อง',600],['hvac','มอเตอร์พัดลมคอยล์ร้อน','ตัว',1850],
+  ['it','สาย LAN Cat6','เมตร',18],['it','หัว RJ45 (50 ตัว)','ถุง',250],['it','หลอดโปรเจกเตอร์','หลอด',3500],['it','สาย HDMI 3 ม.','เส้น',290],['it','เมาส์ USB','ตัว',250],['it','คีย์บอร์ด USB','ตัว',350],
+  ['ground','ถุงขยะดำ 30x40 นิ้ว','แพ็ก',89],['ground','น้ำยาทำความสะอาดพื้น','แกลลอน',220],['ground','ดินผสมปลูกต้นไม้','ถุง',45],['ground','ต้นไม้ประดับ','ต้น',150]
+].map((r, i) => ({ id: 'c' + (i + 1), dept: r[0], name: r[1], unit: r[2], price: r[3] }));
+
+/* ================= helpers ================= */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+const money = v => num(v).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const baht = v => { const n = num(v); const f = Math.round(n * 100) % 100 ? 2 : 0; return '฿' + n.toLocaleString('th-TH', { minimumFractionDigits: f, maximumFractionDigits: f }); };
+const fmtDate = t => t ? new Date(t).toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+const ago = t => { const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm'; if (s < 86400) return Math.floor(s / 3600) + 'h'; return Math.floor(s / 86400) + 'd'; };
+const icons = () => window.lucide && window.lucide.createIcons();
+const toast = o => window.TealAdmin && TealAdmin.toast(o);
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const catOf = id => CATS.find(c => c.id === id) || CATS[CATS.length - 1];
+const deptName = id => (DEPTS[id] || { name: '-' }).name;
+function badge(s) { const m = STATUS[s] || STATUS.new; const t = m.tone; return `<span class="ta-badge${t ? ' ta-badge--' + t : ''}"><span class="ta-dot${t ? ' ta-dot--' + t : ''}"></span>${m.label}</span>`; }
+function prioBadge(p) { const m = PRIORITY[p] || PRIORITY.normal; return `<span class="ta-badge${m.tone ? ' ta-badge--' + m.tone : ''}">${m.label}</span>`; }
+function calc(t) {
+  const sub = (t.materials || []).reduce((a, m) => a + num(m.qty) * num(m.price), 0);
+  const labor = num(t.labor);
+  const vat = t.vat ? (sub + labor) * 0.07 : 0;
+  return { sub, labor, vat, total: sub + labor + vat };
+}
+function newCode() {
+  const d = new Date(); const yy = String((d.getFullYear() + 543) % 100).padStart(2, '0');
+  const md = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const r = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+  return `MR${yy}-${md}-${r}`;
+}
+const safeImg = s => typeof s === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,/.test(s) ? s : '';
+
+/* ================= student auth & demo students (Uthai Thani Technical College) ================= */
+const DEFAULT_COLLEGE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <circle cx="700" cy="80" r="140" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/>
+  <circle cx="700" cy="80" r="90" fill="none" stroke="rgba(20,184,166,0.14)" stroke-width="28" stroke-dasharray="16 8"/>
+  <path d="M 520 240 L 590 145 L 670 145 L 740 240 Z" fill="rgba(255,255,255,0.04)"/>
+  <g transform="translate(48, 62)">
+    <text x="0" y="32" font-family="'Noto Sans Thai', 'Sarabun', sans-serif" font-weight="800" font-size="32" fill="#ffffff" letter-spacing="0.5">วิทยาลัยเทคนิคอุทัยธานี</text>
+    <text x="0" y="60" font-family="'Inter', sans-serif" font-weight="700" font-size="15" fill="url(#gold)" letter-spacing="2">UTHAI THANI TECHNICAL COLLEGE</text>
+    <text x="0" y="88" font-family="'Noto Sans Thai', 'Sarabun', sans-serif" font-size="13" fill="rgba(255,255,255,0.8)">สถาบันการอาชีวศึกษาภาคเหนือ ๔ · ระบบแจ้งซ่อมแซมอาคารสถานที่ออนไลน์</text>
+  </g>
+</svg>`);
+
+const VOCATIONAL_MAJORS = [
+  'แผนกวิชาช่างยนต์',
+  'แผนกวิชาช่างไฟฟ้ากำลัง',
+  'แผนกวิชาช่างอิเล็กทรอนิกส์',
+  'แผนกวิชาช่างกลโรงงาน',
+  'แผนกวิชาช่างเชื่อมโลหะ',
+  'แผนกวิชาช่างก่อสร้าง',
+  'แผนกวิชาสถาปัตยกรรม',
+  'แผนกวิชาเทคโนโลยีสารสนเทศ',
+  'แผนกวิชาคอมพิวเตอร์ธุรกิจ',
+  'แผนกวิชาการบัญชี',
+  'แผนกวิชาการตลาด',
+  'แผนกวิชาการจัดการโลจิสติกส์'
+];
+
+const VOCATIONAL_LEVELS = [
+  'ปวช. 1',
+  'ปวช. 2',
+  'ปวช. 3',
+  'ปวส. 1',
+  'ปวส. 2',
+  'ครู / บุคลากร'
+];
+
+const DEMO_STUDENTS = [
+  { id: '66201010041', name: 'นายกิตติศักดิ์ พัฒนเดช', grade: 'ปวช. 2', major: 'แผนกวิชาช่างยนต์', room: 'กลุ่ม 1' },
+  { id: '65302010015', name: 'น.ส.พิมพ์ชนก แก้วมณี', grade: 'ปวส. 1', major: 'แผนกวิชาการบัญชี', room: 'กลุ่ม 2' },
+  { id: '67201020008', name: 'นายธนภัทร สุขสมบูรณ์', grade: 'ปวช. 1', major: 'แผนกวิชาช่างไฟฟ้ากำลัง', room: 'กลุ่ม 1' }
+];
+
+function getCollegePhoto() {
+  return lsGet('fx-college-photo', '') || DEFAULT_COLLEGE_SVG;
+}
+
+/* ================= state ================= */
+const S = {
+  role: lsGet('fx-role', 'reporter'),
+  isAdmin: lsGet('fx-is-admin', false),
+  loginTab: 'student',
+  me: { id: lsGet('fx-local-id', null), name: lsGet('fx-name', '') },
+  studentId: lsGet('fx-student-id', ''),
+  studentName: lsGet('fx-student-name', ''),
+  studentGrade: lsGet('fx-student-grade', 'ปวช. 1'),
+  studentMajor: lsGet('fx-student-major', 'แผนกวิชาช่างยนต์'),
+  studentRoom: lsGet('fx-student-room', 'กลุ่ม 1'),
+  studentClass: lsGet('fx-student-class', ''),
+  collegePhoto: lsGet('fx-college-photo', ''),
+  isLoggedIn: !!lsGet('fx-student-id', '') || !!lsGet('fx-is-admin', false),
+  tickets: [], catalog: DEFAULT_CATALOG, mode: 'loading',
+  view: 'dashboard', filter: 'all', deptFilter: 'all', q: '',
+  openId: null, panel: null, mine: new Set(), draftMat: null, firstLoad: true, seen: lsGet('fx-seen', {})
+};
+if (S.isAdmin) {
+  S.role = 'facility';
+  S.me.id = 'admin01';
+  S.me.name = lsGet('fx-name', 'ผู้ดูแลระบบ (admin01)');
+} else if (S.isLoggedIn && S.studentId) {
+  S.me.id = S.studentId;
+  S.me.name = S.studentName;
+} else if (!S.me.id) {
+  S.me.id = 'local-' + Math.random().toString(36).slice(2, 10);
+  lsSet('fx-local-id', S.me.id);
+}
+const roleKind = () => S.role.startsWith('tech:') ? 'tech' : S.role;
+const myDept = () => S.role.startsWith('tech:') ? S.role.slice(5) : null;
+const ROLE_OPTIONS = [['reporter', 'ผู้แจ้งซ่อม (นักเรียน/บุคลากร)'], ['facility', 'งานอาคารสถานที่']].concat(Object.keys(DEPTS).map(k => ['tech:' + k, 'ช่าง · ' + DEPTS[k].name]));
+const roleLabel = r => (ROLE_OPTIONS.find(o => o[0] === r) || ['', ''])[1];
+const actorName = () => S.me.name || roleLabel(S.role);
+
+/* ================= data layer ================= */
+let db = null;
+const Repo = {
+  async init() {
+    const hasClaude = typeof window.claude !== 'undefined' && window.claude && typeof window.claude.use === 'function';
+    if (hasClaude) {
+      try { db = await window.claude.use('db'); } catch (e) { db = null; }
+      try {
+        const user = await window.claude.use('user');
+        if (user) {
+          const id = await user.id();
+          if (id) { S.me.id = id; const ps = await user.profiles([id]); const n = ps && ps[id] && ps[id].name; if (n && !lsGet('fx-name', '')) S.me.name = n; }
+        }
+      } catch (e) {}
+    }
+    if (db) this.startDb(); else this.startLocal();
+  },
+  startDb() {
+    S.mode = 'db'; setMode();
+    const timer = setTimeout(() => { if (S.firstLoad) { S.mode = 'slow'; setMode(); } }, 10000);
+    db.collection('tickets').onSnapshot(snap => {
+      clearTimeout(timer);
+      const list = snap.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data()));
+      onTickets(list);
+      if (!snap.metadata.fromCache && S.mode !== 'db') { S.mode = 'db'; setMode(); }
+    }, err => { clearTimeout(timer); S.mode = 'error'; setMode(); toast({ title: 'โหลดข้อมูลไม่สำเร็จ', text: 'รีเฟรชหน้านี้อีกครั้ง', tone: 'danger' }); });
+    db.doc('config/catalog').onSnapshot(d => {
+      const items = d.exists && d.data() && Array.isArray(d.data().items) ? d.data().items : null;
+      S.catalog = items && items.length ? items : DEFAULT_CATALOG;
+      if (S.view === 'catalog') render();
+    }, () => {});
+  },
+  startLocal() {
+    S.mode = 'local'; setMode();
+    let list = lsGet('fx-tickets', null);
+    if (!list) { list = demoTickets(Date.now()); lsSet('fx-tickets', list); }
+    S.catalog = lsGet('fx-catalog', null) || DEFAULT_CATALOG;
+    onTickets(list);
+  },
+  async create(t) {
+    if (db) return db.collection('tickets').doc(t.id).set(stripId(t));
+    const list = lsGet('fx-tickets', []); list.push(t); lsSet('fx-tickets', list); onTickets(list);
+  },
+  async update(id, patch) {
+    patch.updatedAt = Date.now();
+    if (db) return db.doc('tickets/' + id).update(patch);
+    const list = lsGet('fx-tickets', []); const i = list.findIndex(x => x.id === id);
+    if (i >= 0) { list[i] = Object.assign({}, list[i], patch); lsSet('fx-tickets', list); onTickets(list); }
+  },
+  async saveCatalog(items) {
+    if (db) return db.doc('config/catalog').set({ items, updatedAt: Date.now() });
+    lsSet('fx-catalog', items); S.catalog = items;
+  }
+};
+function stripId(t) { const o = Object.assign({}, t); delete o.id; return o; }
+function writeError(e) {
+  const code = e && e.code;
+  if (code === 'invalid_argument') toast({ title: 'บันทึกไม่สำเร็จ', text: 'บัญชีของคุณไม่มีสิทธิ์แก้ไขข้อมูล หรือรูปภาพใหญ่เกินไป', tone: 'danger' });
+  else if (code === 'quota_exceeded') toast({ title: 'พื้นที่เก็บข้อมูลเต็ม', text: 'ลบงานที่ปิดแล้วบางส่วนก่อนบันทึกใหม่', tone: 'danger' });
+  else toast({ title: 'บันทึกไม่สำเร็จ', text: 'ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', tone: 'danger' });
+}
+function setMode() {
+  const el = $('#modeLine'); if (!el) return;
+  const m = { db: ['success', 'ข้อมูลกลาง · ซิงก์ทุกคน'], local: ['warning', 'โหมดทดลอง · เก็บในเบราว์เซอร์นี้'], slow: ['warning', 'ยังเชื่อมต่อข้อมูลไม่ได้…'], error: ['danger', 'เชื่อมต่อข้อมูลไม่สำเร็จ'], loading: ['', 'กำลังเชื่อมต่อข้อมูล…'] }[S.mode];
+  el.innerHTML = `<span class="ta-dot${m[0] ? ' ta-dot--' + m[0] : ''}"></span><span>${m[1]}</span>`;
+}
+
+/* ================= notifications ================= */
+function relevant(t, h) {
+  const k = roleKind();
+  if (k === 'reporter') return t.reporterId === S.me.id && h.s !== 'new' && h.s !== 'estimate';
+  if (k === 'facility') return ['new', 'wait_approve', 'done'].includes(h.s) || (h.s === 'in_progress' && h.role === 'reporter');
+  if (k === 'tech') return t.dept === myDept() && (['assigned', 'purchasing'].includes(h.s) || (h.s === 'in_progress' && h.role !== 'tech'));
+  return false;
+}
+function events() {
+  const out = [];
+  S.tickets.forEach(t => (t.history || []).forEach(h => { if (relevant(t, h)) out.push({ t, h }); }));
+  return out.sort((a, b) => b.h.t - a.h.t).slice(0, 30);
+}
+const seenAt = () => S.seen[S.role] || 0;
+function updateBell() {
+  const ev = events(); const unread = ev.filter(e => e.h.t > seenAt()).length;
+  const b = $('#bell'); b.classList.toggle('has-unread', unread > 0);
+  let c = $('.fx-bell-count', b);
+  if (unread) { if (!c) { c = document.createElement('span'); c.className = 'ta-count ta-count--danger fx-bell-count'; b.appendChild(c); } c.textContent = unread > 9 ? '9+' : unread; }
+  else if (c) c.remove();
+}
+/* ================= background scroll freeze & modal manager ================= */
+let activeModalCount = 0;
+let savedMainScrollTop = 0;
+
+function lockBackground() {
+  if (activeModalCount === 0) {
+    const main = $('.ta-app__main');
+    savedMainScrollTop = main ? main.scrollTop : 0;
+    document.body.classList.add('fx-modal-open');
+    if (main) main.scrollTop = savedMainScrollTop;
+  }
+  activeModalCount = 1;
+}
+
+function unlockBackground() {
+  activeModalCount = 0;
+  document.body.classList.remove('fx-modal-open');
+  const main = $('.ta-app__main');
+  if (main) main.scrollTop = savedMainScrollTop;
+}
+
+// Prevent wheel/touch scroll propagation to background ONLY when an actual modal overlay is active
+window.addEventListener('wheel', e => {
+  const ov = document.querySelector('.ta-overlay:not(.is-closing), .fx-pop:not(.is-closing)');
+  if (ov) {
+    const scrollable = e.target.closest('.ta-modal__body, .fx-mat-wrap, .fx-login-body, .fx-pop');
+    if (!scrollable) {
+      e.preventDefault();
+    }
+  }
+}, { passive: false });
+
+window.addEventListener('touchmove', e => {
+  const ov = document.querySelector('.ta-overlay:not(.is-closing), .fx-pop:not(.is-closing)');
+  if (ov) {
+    const scrollable = e.target.closest('.ta-modal__body, .fx-mat-wrap, .fx-login-body, .fx-pop');
+    if (!scrollable) {
+      e.preventDefault();
+    }
+  }
+}, { passive: false });
+
+function openPop() {
+  const ev = events(); const seen = seenAt();
+  $('#popRoot').innerHTML = `<div class="fx-pop" role="dialog" aria-label="การแจ้งเตือน"><div class="fx-pop__head"><b>การแจ้งเตือน</b><span class="ta-overline">${esc(roleLabel(S.role))}</span></div>
+  ${ev.length ? '<div class="ta-list">' + ev.map(e => `<a class="ta-list-item${e.h.t > seen ? ' is-unread' : ''}" data-open="${esc(e.t.id)}"><div class="ta-list-item__main"><div class="ta-list-item__top"><span class="ta-list-item__title">${esc(e.h.text)}</span><span class="ta-list-item__time">${ago(e.h.t)}</span></div><div class="ta-list-item__meta"><span class="fx-code">${esc(e.t.code)}</span> · ${esc(e.t.title)}</div></div></a>`).join('') + '</div>'
+  : '<div class="ta-empty"><div class="ta-empty__icon"><i data-lucide="bell"></i></div><div class="ta-empty__title">ยังไม่มีการแจ้งเตือน</div><div class="ta-empty__text">เมื่อสถานะงานที่เกี่ยวข้องกับคุณเปลี่ยน จะแสดงที่นี่</div></div>'}</div>`;
+  icons();
+  S.seen[S.role] = Date.now(); lsSet('fx-seen', S.seen); updateBell();
+}
+function closePop(cb) {
+  const pop = $('.fx-pop');
+  if (!pop || pop.classList.contains('is-closing')) {
+    $('#popRoot').innerHTML = '';
+    if (typeof cb === 'function') cb();
+    return;
+  }
+  pop.classList.add('is-closing');
+  setTimeout(() => {
+    const r = $('#popRoot');
+    if (r) r.innerHTML = '';
+    if (typeof cb === 'function') cb();
+  }, 170);
+}
+
+/* ================= data arrival ================= */
+function onTickets(list) {
+  const prev = new Map(S.tickets.map(t => [t.id, (t.history || []).length]));
+  S.tickets = list.sort((a, b) => num(b.createdAt) - num(a.createdAt));
+  if (!S.firstLoad) {
+    S.tickets.forEach(t => {
+      const n = prev.get(t.id) || 0; const hs = t.history || [];
+      hs.slice(n).forEach(h => { if (relevant(t, h) && !S.mine.has(h.t)) toast({ title: h.text, text: t.code + ' · ' + t.title, icon: 'bell' }); });
+    });
+  }
+  S.firstLoad = false;
+  updateBell(); renderNav();
+  if (S.openId) renderModal();
+  if (!document.activeElement || !document.activeElement.closest('#view form, #view .fx-catalog-input')) render();
+}
+
+/* ================= student auth UI & modals ================= */
+function openLoginModal(canSkip = true) {
+  const root = $('#loginRoot');
+  if (!root) return;
+  lockBackground();
+
+  const currentId = S.studentId || '';
+  const currentName = S.studentName || '';
+  const collegePhoto = getCollegePhoto();
+  const isAdminTab = S.loginTab === 'admin';
+
+  root.innerHTML = `<div class="ta-overlay fx-login-overlay" id="loginOv">
+    <div class="ta-modal fx-login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <!-- College Banner & Photo Customization -->
+      <div class="fx-college-banner">
+        <img src="${esc(collegePhoto)}" alt="ภาพวิทยาลัยเทคนิคอุทัยธานี" class="fx-college-bg-img" id="collegeBgImg">
+        <div class="fx-college-banner-overlay"></div>
+        <div class="fx-college-info">
+          <div class="fx-college-logo-wrap" title="ตราสัญลักษณ์วิทยาลัยเทคนิคอุทัยธานี">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="fx-college-title-block">
+            <div class="fx-college-name-th">วิทยาลัยเทคนิคอุทัยธานี</div>
+            <div class="fx-college-name-en">UTHAI THANI TECHNICAL COLLEGE</div>
+          </div>
+        </div>
+        <div class="fx-college-photo-actions">
+          <label for="collegePhotoInput" class="fx-college-photo-btn" title="คลิกเพื่ออัปโหลด/เปลี่ยนรูปภาพวิทยาลัยของคุณ">
+            <i data-lucide="camera" style="width:13px;height:13px"></i>
+            <span>เปลี่ยนรูปวิทยาลัย</span>
+            <input type="file" id="collegePhotoInput" accept="image/*" class="fx-hide">
+          </label>
+          ${lsGet('fx-college-photo', '') ? `<button type="button" class="fx-college-reset-photo" id="btnResetCollegePhoto" title="รีเซ็ตเป็นรูปค่าเริ่มต้น"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i></button>` : ''}
+        </div>
+        ${canSkip || S.isLoggedIn ? '<button type="button" class="ta-btn ta-btn--ghost ta-btn--icon fx-login-close" id="loginCloseBtn" aria-label="ปิดหน้าต่าง"><i data-lucide="x"></i></button>' : ''}
+      </div>
+
+      <!-- Login Subheader -->
+      <div class="fx-login-subheader">
+        <span class="fx-login-subheader-badge"><i data-lucide="sparkles" style="width:11px;height:11px"></i>ระบบแจ้งซ่อมออนไลน์</span>
+        <h2 class="fx-login-title" id="loginTitle">${isAdminTab ? 'เข้าสู่ระบบผู้ดูแลระบบ (Admin)' : 'เข้าสู่ระบบนักเรียน / นักศึกษา'}</h2>
+        <p class="fx-login-subtitle">ระบบบริหารจัดการและแจ้งซ่อมอาคารสถานที่ · วิทยาลัยเทคนิคอุทัยธานี</p>
+      </div>
+
+      <!-- Login Tabs (Student vs Admin) -->
+      <div class="fx-login-tabs">
+        <button type="button" class="fx-login-tab ${!isAdminTab ? 'is-active' : ''}" id="tabStudentBtn">
+          <i data-lucide="graduation-cap"></i>
+          <span>นักเรียน / นักศึกษา</span>
+        </button>
+        <button type="button" class="fx-login-tab fx-login-tab--admin ${isAdminTab ? 'is-active' : ''}" id="tabAdminBtn">
+          <i data-lucide="shield-check"></i>
+          <span>ผู้ดูแลระบบ (Admin)</span>
+        </button>
+      </div>
+
+      ${isAdminTab ? `
+      <!-- Admin Login Form -->
+      <form id="adminLoginForm" class="fx-login-body fx-admin-login-box" novalidate>
+        <div class="fx-admin-banner-notice">
+          <i data-lucide="shield-alert"></i>
+          <div>
+            <div style="font-weight:700;margin-bottom:2px">สำหรับเจ้าหน้าที่และผู้ดูแลระบบ วิทยาลัยเทคนิคอุทัยธานี</div>
+            <div>สามารถตรวจสอบเรื่องแจ้งซ่อมทั้งหมดของวิทยาลัย และแจ้งผลการดำเนินงานกลับไปยังผู้แจ้งได้ทันที</div>
+          </div>
+        </div>
+
+        <div class="ta-field">
+          <label class="ta-label" for="loginAdminUser">ชื่อผู้ใช้ (Username)<span class="ta-req">*</span></label>
+          <div class="fx-input-icon-wrap">
+            <i data-lucide="user-check" class="fx-field-icon"></i>
+            <input type="text" id="loginAdminUser" class="ta-input" placeholder="ระบุชื่อผู้ใช้ เช่น admin01" autocomplete="username" value="admin01">
+          </div>
+          <div class="ta-error fx-hide" id="errAdminUser" style="margin-top:4px">
+            <i data-lucide="circle-alert"></i>
+            <span>กรุณากรอกชื่อผู้ใช้</span>
+          </div>
+        </div>
+
+        <div class="ta-field" style="margin-top:14px">
+          <label class="ta-label" for="loginAdminPass">รหัสผ่าน (Password)<span class="ta-req">*</span></label>
+          <div class="fx-input-icon-wrap">
+            <i data-lucide="lock" class="fx-field-icon"></i>
+            <input type="password" id="loginAdminPass" class="ta-input" placeholder="•••••" autocomplete="current-password" value="12345">
+          </div>
+          <div class="ta-error fx-hide" id="errAdminPass" style="margin-top:4px">
+            <i data-lucide="circle-alert"></i>
+            <span>กรุณากรอกรหัสผ่าน</span>
+          </div>
+        </div>
+
+        <div class="ta-error fx-hide" id="errAdminAuth" style="margin-top:12px;padding:10px 14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:var(--radius-md)">
+          <i data-lucide="circle-alert" style="color:var(--danger)"></i>
+          <span style="color:var(--danger);font-weight:600">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (กรุณาใช้ admin01 / 12345)</span>
+        </div>
+
+        <div style="margin-top:16px;padding:12px 14px;background:var(--surface-subtle);border-radius:var(--radius-md);border:1px solid var(--border)">
+          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px"><i data-lucide="key-round" style="width:12px;height:12px;display:inline-block;vertical-align:-1px"></i> ข้อมูลเข้าสู่ระบบผู้ดูแล:</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="font-size:13px">ชื่อผู้ใช้: <b class="fx-code" style="color:#0f766e">admin01</b> · รหัสผ่าน: <b class="fx-code" style="color:#0f766e">12345</b></div>
+            <button type="button" class="fx-admin-quick-fill" id="btnAdminQuickFill" title="คลิกเพื่อกรอก admin01 / 12345 ให้อัตโนมัติ">
+              <i data-lucide="zap" style="width:12px;height:12px"></i>
+              <span>เติมรหัสอัตโนมัติ</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <button type="button" class="ta-btn ta-btn--ghost" id="adminSkipBtn">${canSkip ? 'เข้าใช้งานทั่วไป' : 'ยกเลิก'}</button>
+          <button type="submit" class="ta-btn ta-btn--primary" id="adminSubmitBtn" style="background:#0f766e;border-color:#0f766e">
+            <i data-lucide="shield-check"></i>
+            <span>เข้าสู่ระบบผู้ดูแล (Admin)</span>
+          </button>
+        </div>
+      </form>
+      ` : `
+      <!-- Student Login Form -->
+      <form id="studentLoginForm" class="fx-login-body" novalidate>
+        <div class="ta-alert ta-alert--info" style="margin-bottom:14px">
+          <i data-lucide="shield-check"></i>
+          <div>กรุณาระบุ <b>เลขประจำตัวนักเรียน 11 หลัก</b> วิทยาลัยเทคนิคอุทัยธานี เพื่อความสะดวกในการติดตามสถานะและรับการแจ้งเตือนงานซ่อม</div>
+        </div>
+
+        <!-- 11 Digit Student ID Hero Card -->
+        <div class="ta-field">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <label class="ta-label" for="loginStudentId">เลขประจำตัวนักเรียน (11 หลัก)<span class="ta-req">*</span></label>
+            <span class="fx-digit-counter" id="digitCounter">
+              <i data-lucide="hash" style="width:12px;height:12px"></i>
+              <span id="digitCounterText">0/11 หลัก</span>
+            </span>
+          </div>
+
+          <div class="fx-hero-id-card" id="idHeroCard">
+            <div class="fx-id-input-wrap">
+              <i data-lucide="id-card" class="fx-id-icon"></i>
+              <input type="text"
+                     id="loginStudentId"
+                     class="ta-input fx-id-input"
+                     inputmode="numeric"
+                     pattern="[0-9]*"
+                     maxlength="11"
+                     placeholder="ระบุตัวเลข 11 หลัก เช่น 66201010041"
+                     autocomplete="off"
+                     value="${esc(currentId)}">
+              <button type="button" class="fx-id-clear-btn ${currentId ? '' : 'fx-hide'}" id="btnClearId" aria-label="ล้างตัวเลข" title="ล้างตัวเลข">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <!-- 11 progress capsules -->
+            <div class="fx-digit-pills" id="digitPills">
+              ${Array.from({ length: 11 }, () => '<span class="fx-pill-dot"></span>').join('')}
+            </div>
+          </div>
+
+          <!-- Smart Match Banner -->
+          <div class="fx-student-match-banner fx-hide" id="matchBanner">
+            <i data-lucide="sparkles"></i>
+            <span id="matchBannerText"></span>
+          </div>
+
+          <div class="ta-error fx-hide" id="errLoginStudentId" style="margin-top:6px">
+            <i data-lucide="circle-alert"></i>
+            <span id="errLoginStudentIdText">กรุณากรอกเลขประจำตัวนักเรียนให้ครบ 11 หลัก (เฉพาะตัวเลข 0-9)</span>
+          </div>
+        </div>
+
+        <!-- Student Name -->
+        <div class="ta-field" style="margin-top:14px">
+          <label class="ta-label" for="loginStudentName">ชื่อ - นามสกุล นักเรียน / นักศึกษา<span class="ta-req">*</span></label>
+          <div class="fx-input-icon-wrap">
+            <i data-lucide="user" class="fx-field-icon"></i>
+            <input type="text" id="loginStudentName" class="ta-input" placeholder="เช่น นายกิตติศักดิ์ พัฒนเดช" maxlength="100" value="${esc(currentName)}">
+          </div>
+          <div class="ta-error fx-hide" id="errLoginStudentName" style="margin-top:4px">
+            <i data-lucide="circle-alert"></i>
+            <span>กรุณากรอกชื่อ-นามสกุลนักเรียน</span>
+          </div>
+        </div>
+
+        <!-- Vocational Grade, Major & Room -->
+        <div class="fx-form-grid fx-form-grid--2" style="margin-top:14px">
+          <div class="ta-field">
+            <label class="ta-label" for="loginStudentGrade">ระดับชั้น</label>
+            <select class="ta-select" id="loginStudentGrade">
+              ${VOCATIONAL_LEVELS.map(g => `<option value="${esc(g)}"${(S.studentGrade || 'ปวช. 1') === g ? ' selected' : ''}>${esc(g)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="ta-field">
+            <label class="ta-label" for="loginStudentMajor">แผนกวิชา</label>
+            <select class="ta-select" id="loginStudentMajor">
+              ${VOCATIONAL_MAJORS.map(m => `<option value="${esc(m)}"${(S.studentMajor || 'แผนกวิชาช่างยนต์') === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="ta-field" style="margin-top:14px">
+          <label class="ta-label" for="loginStudentRoom">กลุ่ม / ห้อง</label>
+          <input type="text" id="loginStudentRoom" class="ta-input" placeholder="เช่น กลุ่ม 1 หรือ ห้อง 1" value="${esc(S.studentRoom || 'กลุ่ม 1')}">
+        </div>
+
+        <!-- Quick Demo Student Cards (Vocational Accounts) -->
+        <div class="fx-demo-section">
+          <div class="fx-demo-title">
+            <div class="fx-demo-title-left"><i data-lucide="sparkles"></i>รหัสนักศึกษาตัวอย่าง (คลิกเพื่อทดสอบด่วน):</div>
+            <span class="ta-badge ta-badge--sm" style="font-size:11px">3 บัญชี</span>
+          </div>
+          <div class="fx-demo-cards">
+            ${DEMO_STUDENTS.map(s => {
+              const tagText = `${s.grade} ${s.major ? s.major.replace('แผนกวิชา', '') : ''} (${s.room})`;
+              const cleanName = s.name.replace(/^(นาย|น\.ส\.|ด\.ช\.|ด\.ญ\.)\s*/, '');
+              const initials = cleanName.slice(0, 2);
+              return `
+                <button type="button" class="fx-student-card-pick" data-sample-id="${s.id}" data-sample-name="${s.name}" data-sample-grade="${s.grade}" data-sample-major="${s.major || ''}" data-sample-room="${s.room}">
+                  <div class="fx-card-pick-top">
+                    <span class="fx-card-pick-avatar">${esc(initials)}</span>
+                    <div style="min-width:0;flex:1">
+                      <div class="fx-card-pick-name" title="${esc(s.name)}">${esc(s.name)}</div>
+                      <div class="fx-card-pick-id">${esc(s.id)}</div>
+                    </div>
+                  </div>
+                  <div class="fx-card-pick-tag"><i data-lucide="map-pin" style="width:10px;height:10px;display:inline-block;vertical-align:-1px"></i> ${esc(tagText)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <button type="button" class="ta-btn ta-btn--ghost" id="loginSkipBtn">${canSkip ? 'เข้าใช้งานทั่วไป (ไม่ระบุตัวตน)' : 'ยกเลิก'}</button>
+          <button type="submit" class="ta-btn ta-btn--primary" id="loginSubmitBtn">
+            <i data-lucide="log-in"></i>
+            <span>เข้าสู่ระบบ (11 หลัก)</span>
+          </button>
+        </div>
+      </form>
+      `}
+    </div>
+  </div>`;
+
+  icons();
+  bindLoginModal(canSkip);
+}
+
+function bindLoginModal(canSkip = true) {
+  // Tabs switching
+  const tabStudent = $('#tabStudentBtn');
+  const tabAdmin = $('#tabAdminBtn');
+  if (tabStudent) {
+    tabStudent.onclick = () => {
+      S.loginTab = 'student';
+      openLoginModal(canSkip);
+    };
+  }
+  if (tabAdmin) {
+    tabAdmin.onclick = () => {
+      S.loginTab = 'admin';
+      openLoginModal(canSkip);
+    };
+  }
+
+  // College Photo file upload
+  const photoInp = $('#collegePhotoInput');
+  if (photoInp) {
+    photoInp.addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await shrink(file);
+        lsSet('fx-college-photo', dataUrl);
+        S.collegePhoto = dataUrl;
+        toast({
+          title: 'เปลี่ยนรูปภาพวิทยาลัยแล้ว 📷',
+          text: 'บันทึกรูปภาพวิทยาลัยเทคนิคอุทัยธานีเรียบร้อยแล้ว',
+          tone: 'success',
+          icon: 'image'
+        });
+        openLoginModal(canSkip);
+      } catch (err) {
+        toast({ title: 'อัปโหลดรูปไม่สำเร็จ', text: 'กรุณาเลือกไฟล์ภาพ JPG หรือ PNG', tone: 'danger' });
+      }
+    });
+  }
+
+  // Reset College Photo
+  const resetPhotoBtn = $('#btnResetCollegePhoto');
+  if (resetPhotoBtn) {
+    resetPhotoBtn.onclick = () => {
+      lsSet('fx-college-photo', '');
+      S.collegePhoto = '';
+      toast({
+        title: 'คืนค่ารูปเริ่มต้นแล้ว',
+        text: 'กลับไปใช้ตราสัญลักษณ์วิทยาลัยเทคนิคอุทัยธานีตามมาตรฐาน',
+        tone: 'info',
+        icon: 'rotate-ccw'
+      });
+      openLoginModal(canSkip);
+    };
+  }
+
+  const close = () => closeLoginModal();
+  const cBtn = $('#loginCloseBtn'); if (cBtn) cBtn.onclick = close;
+  const sBtn = $('#loginSkipBtn'); if (sBtn) sBtn.onclick = close;
+  const aSkipBtn = $('#adminSkipBtn'); if (aSkipBtn) aSkipBtn.onclick = close;
+  const ov = $('#loginOv'); if (ov) ov.onmousedown = e => { if (e.target.id === 'loginOv') close(); };
+
+  // Admin form
+  const adminForm = $('#adminLoginForm');
+  if (adminForm) {
+    const uInp = $('#loginAdminUser');
+    const pInp = $('#loginAdminPass');
+    const errU = $('#errAdminUser');
+    const errP = $('#errAdminPass');
+    const errAuth = $('#errAdminAuth');
+    const qfBtn = $('#btnAdminQuickFill');
+
+    if (qfBtn) {
+      qfBtn.onclick = () => {
+        if (uInp) uInp.value = 'admin01';
+        if (pInp) pInp.value = '12345';
+        if (errAuth) errAuth.classList.add('fx-hide');
+        toast({ title: 'เติมข้อมูลเรียบร้อย', text: 'admin01 / 12345 พร้อมเข้าสู่ระบบ', tone: 'info', icon: 'zap' });
+      };
+    }
+
+    adminForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const u = (uInp ? uInp.value : '').trim();
+      const p = (pInp ? pInp.value : '').trim();
+
+      let valid = true;
+      if (!u) {
+        if (errU) errU.classList.remove('fx-hide');
+        valid = false;
+      } else {
+        if (errU) errU.classList.add('fx-hide');
+      }
+
+      if (!p) {
+        if (errP) errP.classList.remove('fx-hide');
+        valid = false;
+      } else {
+        if (errP) errP.classList.add('fx-hide');
+      }
+
+      if (!valid) return;
+
+      if (u === 'admin01' && p === '12345') {
+        if (errAuth) errAuth.classList.add('fx-hide');
+        loginAsAdmin();
+      } else {
+        if (errAuth) {
+          errAuth.classList.remove('fx-hide');
+          const modal = $('.fx-login-modal');
+          if (modal) {
+            modal.classList.add('fx-shake');
+            setTimeout(() => modal.classList.remove('fx-shake'), 450);
+          }
+        }
+      }
+    });
+  }
+
+  // Student form
+  const inp = $('#loginStudentId');
+  const nameInp = $('#loginStudentName');
+  const gradeSel = $('#loginStudentGrade');
+  const majorSel = $('#loginStudentMajor');
+  const roomInp = $('#loginStudentRoom');
+  const counter = $('#digitCounter');
+  const counterText = $('#digitCounterText');
+  const pills = $$('#digitPills .fx-pill-dot');
+  const errId = $('#errLoginStudentId');
+  const errIdText = $('#errLoginStudentIdText');
+  const errName = $('#errLoginStudentName');
+  const idHeroCard = $('#idHeroCard');
+  const clearBtn = $('#btnClearId');
+  const matchBanner = $('#matchBanner');
+  const matchBannerText = $('#matchBannerText');
+
+  function updateDigits(val) {
+    const len = val.length;
+    if (clearBtn) clearBtn.classList.toggle('fx-hide', len === 0);
+
+    if (counter) {
+      counter.classList.toggle('is-typing', len > 0 && len < 11);
+      counter.classList.toggle('is-complete', len === 11);
+    }
+    if (counterText) {
+      if (len === 11) {
+        counterText.textContent = '✓ ครบ 11 หลักถูกต้อง';
+      } else if (len > 0) {
+        counterText.textContent = `พิมพ์ ${len}/11 หลัก`;
+      } else {
+        counterText.textContent = '0/11 หลัก';
+      }
+    }
+
+    pills.forEach((p, idx) => {
+      p.classList.toggle('is-active', idx < len);
+      p.classList.toggle('is-complete', len === 11);
+    });
+
+    // Check demo match
+    const found = DEMO_STUDENTS.find(s => s.id === val);
+    if (found && len === 11) {
+      if (matchBanner && matchBannerText) {
+        const shortG = `${found.grade} ${found.major || ''} (${found.room})`;
+        matchBannerText.innerHTML = `ตรวจพบข้อมูล: <b>${esc(found.name)}</b> (${esc(shortG)}) · เติมข้อมูลให้อัตโนมัติแล้ว`;
+        matchBanner.classList.remove('fx-hide');
+      }
+      if (nameInp && !nameInp.value.trim()) nameInp.value = found.name;
+      if (gradeSel) gradeSel.value = found.grade;
+      if (majorSel && found.major) majorSel.value = found.major;
+      if (roomInp) roomInp.value = found.room;
+      $$('.fx-student-card-pick').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.sampleId === val);
+      });
+    } else {
+      if (matchBanner) matchBanner.classList.add('fx-hide');
+      $$('.fx-student-card-pick').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.sampleId === val);
+      });
+    }
+
+    if (len === 11) {
+      if (errId) errId.classList.add('fx-hide');
+      if (inp) inp.removeAttribute('aria-invalid');
+    }
+  }
+
+  if (inp && inp.value) updateDigits(inp.value.replace(/\D/g, '').slice(0, 11));
+
+  if (inp) {
+    inp.addEventListener('input', e => {
+      const clean = e.target.value.replace(/\D/g, '').slice(0, 11);
+      e.target.value = clean;
+      updateDigits(clean);
+    });
+    setTimeout(() => { if (inp) inp.focus(); }, 100);
+  }
+
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      if (inp) {
+        inp.value = '';
+        updateDigits('');
+        inp.focus();
+      }
+    };
+  }
+
+  $$('.fx-student-card-pick').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.sampleId;
+      const name = btn.dataset.sampleName;
+      const grade = btn.dataset.sampleGrade;
+      const major = btn.dataset.sampleMajor;
+      const room = btn.dataset.sampleRoom;
+      if (inp) inp.value = id;
+      if (nameInp) nameInp.value = name;
+      if (gradeSel) gradeSel.value = grade;
+      if (majorSel && major) majorSel.value = major;
+      if (roomInp) roomInp.value = room;
+      updateDigits(id);
+      if (errId) errId.classList.add('fx-hide');
+      if (errName) errName.classList.add('fx-hide');
+      if (nameInp) nameInp.focus();
+    };
+  });
+
+  const form = $('#studentLoginForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const id = (inp ? inp.value : '').trim();
+      const name = (nameInp ? nameInp.value : '').trim();
+      const grade = gradeSel ? gradeSel.value : '';
+      const major = majorSel ? majorSel.value : '';
+      const room = (roomInp ? roomInp.value : '').trim();
+
+      let valid = true;
+      if (id.length !== 11) {
+        valid = false;
+        if (errIdText) errIdText.textContent = `กรุณากรอกเลขประจำตัวนักเรียนให้ครบถ้วน 11 หลัก (ปัจจุบันกรอก ${id.length} หลัก)`;
+        if (errId) errId.classList.remove('fx-hide');
+        if (inp) inp.setAttribute('aria-invalid', 'true');
+        if (idHeroCard) {
+          idHeroCard.classList.add('fx-shake');
+          setTimeout(() => idHeroCard.classList.remove('fx-shake'), 450);
+        }
+        if (inp) inp.focus();
+      } else {
+        if (errId) errId.classList.add('fx-hide');
+        if (inp) inp.removeAttribute('aria-invalid');
+      }
+
+      if (!name) {
+        if (valid && nameInp) nameInp.focus();
+        valid = false;
+        if (errName) errName.classList.remove('fx-hide');
+        if (nameInp) nameInp.setAttribute('aria-invalid', 'true');
+      } else {
+        if (errName) errName.classList.add('fx-hide');
+        if (nameInp) nameInp.removeAttribute('aria-invalid');
+      }
+
+      if (!valid) return;
+
+      loginAsStudent(id, name, grade, major, room);
+    });
+  }
+}
+
+function closeLoginModal(cb) {
+  const ov = $('#loginOv');
+  if (!ov || ov.classList.contains('is-closing')) {
+    const root = $('#loginRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+    return;
+  }
+  ov.classList.add('is-closing');
+  setTimeout(() => {
+    const root = $('#loginRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+  }, 190);
+}
+
+function loginAsStudent(id, name, grade, major, room) {
+  const classText = `${grade || ''} ${major ? major.replace('แผนกวิชา', '') : ''} (${room || 'กลุ่ม 1'})`.trim();
+  lsSet('fx-student-id', id);
+  lsSet('fx-student-name', name);
+  lsSet('fx-student-grade', grade);
+  lsSet('fx-student-major', major);
+  lsSet('fx-student-room', room);
+  lsSet('fx-student-class', classText);
+  lsSet('fx-name', name);
+  lsSet('fx-local-id', id);
+  lsSet('fx-is-admin', false);
+
+  S.isAdmin = false;
+  S.studentId = id;
+  S.studentName = name;
+  S.studentGrade = grade;
+  S.studentMajor = major;
+  S.studentRoom = room;
+  S.studentClass = classText;
+  S.isLoggedIn = true;
+  S.me.id = id;
+  S.me.name = name;
+
+  closeLoginModal(() => {
+    toast({
+      title: 'เข้าสู่ระบบสำเร็จ 🎓',
+      text: `ยินดีต้อนรับ ${name} (รหัสประจำตัว: ${id}) · ${classText}`,
+      tone: 'success',
+      icon: 'graduation-cap',
+      timeout: 4500
+    });
+    render();
+  });
+}
+
+function loginAsAdmin() {
+  lsSet('fx-is-admin', true);
+  lsSet('fx-role', 'facility');
+  lsSet('fx-name', 'ผู้ดูแลระบบ (admin01)');
+  lsSet('fx-local-id', 'admin01');
+
+  S.isAdmin = true;
+  S.role = 'facility';
+  S.isLoggedIn = true;
+  S.me.id = 'admin01';
+  S.me.name = 'ผู้ดูแลระบบ (admin01)';
+
+  closeLoginModal(() => {
+    toast({
+      title: 'เข้าสู่ระบบผู้ดูแลสำเร็จ 🛡️',
+      text: 'ยินดีต้อนรับ admin01 · ตรวจสอบเรื่องแจ้งซ่อมทั้งหมดและแจ้งผลการดำเนินงานได้ทันที',
+      tone: 'success',
+      icon: 'shield-check',
+      timeout: 5000
+    });
+    location.hash = 'tickets';
+    render();
+  });
+}
+
+function logoutAdmin() {
+  lsSet('fx-is-admin', false);
+  lsSet('fx-role', 'reporter');
+  lsSet('fx-name', '');
+  lsSet('fx-local-id', 'local-' + Math.random().toString(36).slice(2, 10));
+
+  S.isAdmin = false;
+  S.role = 'reporter';
+  S.isLoggedIn = false;
+  S.me.id = lsGet('fx-local-id', 'local-user');
+  S.me.name = '';
+
+  closeProfileModal();
+  toast({
+    title: 'ออกจากระบบผู้ดูแลแล้ว',
+    text: 'คุณออกจากระบบผู้ดูแลระบบเรียบร้อยแล้ว',
+    tone: 'info',
+    icon: 'log-out'
+  });
+
+  render();
+  openLoginModal(true);
+}
+
+function openProfileModal() {
+  if (S.isAdmin) {
+    openAdminProfileModal();
+    return;
+  }
+  const root = $('#profileRoot');
+  if (!root) return;
+  lockBackground();
+  const myCount = scoped().length;
+  root.innerHTML = `<div class="ta-overlay fx-login-overlay" id="profOv">
+    <div class="ta-modal fx-login-modal" role="dialog" aria-modal="true" style="max-width:440px">
+      <div class="fx-login-header">
+        <div class="fx-login-badge-wrap">
+          <div class="fx-login-badge"><i data-lucide="graduation-cap"></i></div>
+          <div class="fx-login-badge-ring"></div>
+        </div>
+        <h2 class="fx-login-title">บัตรประจำตัวนักศึกษาดิจิทัล</h2>
+        <p class="fx-login-subtitle">วิทยาลัยเทคนิคอุทัยธานี · ศูนย์บริการแจ้งซ่อมออนไลน์</p>
+        <button type="button" class="ta-btn ta-btn--ghost ta-btn--icon fx-login-close" id="profClose" aria-label="ปิด"><i data-lucide="x"></i></button>
+      </div>
+      <div class="fx-login-body">
+        <div class="fx-profile-card">
+          <div class="fx-profile-card__header">
+            <div class="fx-profile-card__avatar">${esc((S.studentName || 'นศ').trim().slice(0, 2))}</div>
+            <div>
+              <div style="font-weight:700;font-size:16px">${esc(S.studentName)}</div>
+              <div style="font-size:12.5px;opacity:.9;font-family:var(--font-mono)">เลขประจำตัว 11 หลัก: ${esc(S.studentId)}</div>
+            </div>
+          </div>
+          <div class="fx-profile-card__body">
+            <dl class="ta-kv">
+              <dt>ระดับชั้น</dt><dd>${esc(S.studentGrade || '-')}</dd>
+              <dt>แผนกวิชา</dt><dd>${esc(S.studentMajor || '-')}</dd>
+              <dt>กลุ่ม/ห้อง</dt><dd>${esc(S.studentRoom || '-')}</dd>
+              <dt>ประวัติแจ้งซ่อม</dt><dd class="ta-mono">${myCount} รายการ</dd>
+              <dt>สถานะบัญชี</dt><dd><span class="ta-badge ta-badge--success"><span class="ta-dot ta-dot--success"></span>ยืนยันตัวตนแล้ว</span></dd>
+            </dl>
+          </div>
+        </div>
+        <div class="ta-stack" style="gap:8px">
+          <a class="ta-btn ta-btn--primary" href="#new" id="profNewBtn"><i data-lucide="circle-plus"></i>แจ้งซ่อมปัญหาใหม่</a>
+          <a class="ta-btn ta-btn--secondary" href="#tickets" id="profListBtn"><i data-lucide="clipboard-list"></i>ดูประวัติการแจ้งซ่อมของฉัน (${myCount})</a>
+          <button type="button" class="fx-btn-logout" id="profLogoutBtn" style="margin-top:8px">
+            <i data-lucide="log-out"></i>ออกจากระบบ / เปลี่ยนบัญชี
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  icons();
+  const pc = $('#profClose'); if (pc) pc.onclick = () => closeProfileModal();
+  const po = $('#profOv'); if (po) po.onmousedown = e => { if (e.target.id === 'profOv') closeProfileModal(); };
+  const nb = $('#profNewBtn'); if (nb) nb.onclick = () => closeProfileModal();
+  const lb = $('#profListBtn'); if (lb) lb.onclick = () => closeProfileModal();
+  const lo = $('#profLogoutBtn'); if (lo) lo.onclick = () => { closeProfileModal(() => logoutStudent()); };
+}
+
+function openAdminProfileModal() {
+  const root = $('#profileRoot');
+  if (!root) return;
+  lockBackground();
+  const totalTickets = S.tickets.length;
+  const newCount = S.tickets.filter(t => t.status === 'new').length;
+  const inProgCount = S.tickets.filter(t => ['assigned', 'in_progress', 'purchasing'].includes(t.status)).length;
+  const doneCount = S.tickets.filter(t => ['done', 'closed'].includes(t.status)).length;
+
+  root.innerHTML = `<div class="ta-overlay fx-login-overlay" id="profOv">
+    <div class="ta-modal fx-login-modal" role="dialog" aria-modal="true" style="max-width:460px">
+      <div class="fx-login-header" style="background:linear-gradient(135deg, #0f766e 0%, #115e59 100%)">
+        <div class="fx-login-badge-wrap">
+          <div class="fx-login-badge" style="background:#0f766e;color:#fff"><i data-lucide="shield-check"></i></div>
+          <div class="fx-login-badge-ring" style="border-color:rgba(20,184,166,0.35)"></div>
+        </div>
+        <h2 class="fx-login-title" style="color:#fff">บัญชีผู้ดูแลระบบ (Admin)</h2>
+        <p class="fx-login-subtitle" style="color:rgba(255,255,255,0.85)">วิทยาลัยเทคนิคอุทัยธานี · ศูนย์บริหารจัดการและแจ้งผล</p>
+        <button type="button" class="ta-btn ta-btn--ghost ta-btn--icon fx-login-close" id="profClose" aria-label="ปิด" style="color:#fff"><i data-lucide="x"></i></button>
+      </div>
+      <div class="fx-login-body">
+        <div class="fx-profile-card">
+          <div class="fx-profile-card__header" style="background:linear-gradient(135deg, #042f2e, #0f766e)">
+            <div class="fx-profile-card__avatar" style="background:#14b8a6;color:#042f2e;font-size:20px"><i data-lucide="shield"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:16px;color:#fff">ผู้ดูแลระบบ (admin01)</div>
+              <div style="font-size:12.5px;color:#ccfbf1;font-family:var(--font-mono)">สิทธิ์: Super Admin / Facility Supervisor</div>
+            </div>
+          </div>
+          <div class="fx-profile-card__body">
+            <dl class="ta-kv">
+              <dt>สถานศึกษา</dt><dd>วิทยาลัยเทคนิคอุทัยธานี</dd>
+              <dt>ชื่อผู้ใช้</dt><dd class="ta-mono">admin01</dd>
+              <dt>เรื่องแจ้งซ่อมทั้งหมด</dt><dd class="ta-mono"><b style="color:#0f766e">${totalTickets}</b> รายการ</dd>
+              <dt>สถานะระบบ</dt><dd><span class="ta-badge ta-badge--success"><span class="ta-dot ta-dot--success"></span>ออนไลน์ · พร้อมแจ้งผลการดำเนินงาน</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ta-grid ta-grid--3" style="margin-bottom:14px;gap:8px">
+          <div class="ta-card" style="padding:10px;text-align:center">
+            <div style="font-size:11px;color:var(--ink-muted)">เรื่องใหม่</div>
+            <div style="font-size:18px;font-weight:700;color:var(--primary)">${newCount}</div>
+          </div>
+          <div class="ta-card" style="padding:10px;text-align:center">
+            <div style="font-size:11px;color:var(--ink-muted)">กำลังซ่อม</div>
+            <div style="font-size:18px;font-weight:700;color:#d97706">${inProgCount}</div>
+          </div>
+          <div class="ta-card" style="padding:10px;text-align:center">
+            <div style="font-size:11px;color:var(--ink-muted)">เสร็จสิ้น</div>
+            <div style="font-size:18px;font-weight:700;color:#16a34a">${doneCount}</div>
+          </div>
+        </div>
+
+        <div class="ta-stack" style="gap:8px">
+          <a class="ta-btn ta-btn--primary" href="#tickets" id="profAdminListBtn"><i data-lucide="clipboard-list"></i>เช็คและจัดการเรื่องทั้งหมด (${totalTickets})</a>
+          <button type="button" class="fx-btn-logout" id="profAdminLogoutBtn" style="margin-top:8px">
+            <i data-lucide="log-out"></i>ออกจากระบบผู้ดูแล (Admin Logout)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  icons();
+  const pc = $('#profClose'); if (pc) pc.onclick = () => closeProfileModal();
+  const po = $('#profOv'); if (po) po.onmousedown = e => { if (e.target.id === 'profOv') closeProfileModal(); };
+  const lb = $('#profAdminListBtn'); if (lb) lb.onclick = () => closeProfileModal();
+  const lo = $('#profAdminLogoutBtn'); if (lo) lo.onclick = () => logoutAdmin();
+}
+
+function closeProfileModal(cb) {
+  const ov = $('#profOv');
+  if (!ov || ov.classList.contains('is-closing')) {
+    const root = $('#profileRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+    return;
+  }
+  ov.classList.add('is-closing');
+  setTimeout(() => {
+    const root = $('#profileRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+  }, 190);
+}
+
+function logoutStudent() {
+  lsSet('fx-student-id', '');
+  lsSet('fx-student-name', '');
+  lsSet('fx-student-grade', '');
+  lsSet('fx-student-major', '');
+  lsSet('fx-student-room', '');
+  lsSet('fx-student-class', '');
+  lsSet('fx-name', '');
+  S.studentId = '';
+  S.studentName = '';
+  S.studentGrade = '';
+  S.studentMajor = '';
+  S.studentRoom = '';
+  S.studentClass = '';
+  S.isLoggedIn = false;
+  S.me.name = '';
+  S.me.id = 'local-' + Math.random().toString(36).slice(2, 10);
+  lsSet('fx-local-id', S.me.id);
+
+  closeProfileModal();
+  toast({
+    title: 'ออกจากระบบแล้ว',
+    text: 'คุณสามารถเข้าสู่ระบบด้วยรหัสนักศึกษาใหม่ได้ตลอดเวลา',
+    tone: 'info',
+    icon: 'log-out'
+  });
+
+  render();
+  openLoginModal(true);
+}
+
+function updateTopUser() {
+  const authSlot = $('#authSlot');
+  if (!authSlot) return;
+  if (S.isAdmin) {
+    authSlot.innerHTML = `<div style="display:flex;align-items:center;gap:8px">
+      <div class="ta-user fx-student-user" id="userBox" role="button" tabindex="0" title="ผู้ดูแลระบบ (admin01) · คลิกเพื่อเปิดบัตร">
+        <span class="ta-avatar" id="userAv" style="background:#0f766e;color:#fff"><i data-lucide="shield-check" style="width:16px;height:16px"></i></span>
+        <div class="ta-user__text">
+          <div class="ta-user__name" id="userName">ผู้ดูแลระบบ (Admin)</div>
+          <div class="ta-user__role" id="userRole"><span class="fx-student-badge" style="background:rgba(15,118,110,0.12);color:#0f766e;border-color:rgba(15,118,110,0.25)"><i data-lucide="shield" style="width:11px;height:11px"></i>admin01</span></div>
+        </div>
+        <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--ink-subtle)"></i>
+      </div>
+      <button type="button" class="fx-top-logout-btn" id="btnTopLogout" title="คลิกเพื่อออกจากระบบผู้ดูแลทันที">
+        <i data-lucide="log-out"></i>
+        <span>ออกจากระบบ</span>
+      </button>
+    </div>`;
+  } else if (S.isLoggedIn) {
+    const initials = (S.studentName || 'นศ').trim().slice(0, 2);
+    authSlot.innerHTML = `<div style="display:flex;align-items:center;gap:8px">
+      <div class="ta-user fx-student-user" id="userBox" role="button" tabindex="0" title="คลิกเพื่อดูบัตรประจำตัวนักศึกษา">
+        <span class="ta-avatar ta-avatar--soft" id="userAv">${esc(initials)}</span>
+        <div class="ta-user__text">
+          <div class="ta-user__name" id="userName">${esc(S.studentName)}</div>
+          <div class="ta-user__role" id="userRole"><span class="fx-student-badge"><i data-lucide="id-card" style="width:11px;height:11px"></i>${esc(S.studentId)}</span></div>
+        </div>
+        <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--ink-subtle)"></i>
+      </div>
+      <button type="button" class="fx-top-logout-btn" id="btnTopLogout" title="คลิกเพื่อออกจากระบบ">
+        <i data-lucide="log-out"></i>
+        <span>ออกระบบ</span>
+      </button>
+    </div>`;
+  } else {
+    authSlot.innerHTML = `<button type="button" class="ta-btn ta-btn--primary ta-btn--sm" id="btnTopLogin">
+      <i data-lucide="log-in"></i>
+      <span>เข้าสู่ระบบ (11 หลัก / Admin)</span>
+    </button>`;
+  }
+  icons();
+  bindTopUser();
+}
+
+function bindTopUser() {
+  const ub = $('#userBox');
+  if (ub) {
+    ub.onclick = () => openProfileModal();
+    ub.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProfileModal(); } };
+  }
+  const tl = $('#btnTopLogin');
+  if (tl) {
+    tl.onclick = () => openLoginModal(true);
+  }
+  const tlo = $('#btnTopLogout');
+  if (tlo) {
+    tlo.onclick = () => {
+      if (S.isAdmin) logoutAdmin();
+      else logoutStudent();
+    };
+  }
+}
+
+function thaiDateNow() {
+  const d = new Date();
+  const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  const thDays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+  return `${thDays[d.getDay()]}ที่ ${d.getDate()} ${thMonths[d.getMonth()]} ${d.getFullYear() + 543}`;
+}
+
+function heroBanner() {
+  if (S.isAdmin) {
+    const total = S.tickets.length;
+    const newCnt = S.tickets.filter(t => t.status === 'new').length;
+    return `<div class="fx-hero-banner" style="background:linear-gradient(135deg, rgba(15,118,110,0.18) 0%, rgba(4,47,46,0.12) 100%);border-color:rgba(15,118,110,0.3)">
+      <div class="fx-hero-content">
+        <div class="fx-hero-tag" style="background:rgba(15,118,110,0.15);color:#0f766e;border-color:rgba(15,118,110,0.3)">
+          <span class="ta-dot ta-dot--success"></span>
+          <span>ผู้ดูแลระบบ (Admin) · ${thaiDateNow()}</span>
+        </div>
+        <h2 class="fx-hero-title">ระบบบริหารจัดการและแจ้งผลการดำเนินงาน 🛡️</h2>
+        <div class="fx-hero-desc">
+          <span>ยินดีต้อนรับ <b>ผู้ดูแลระบบ (admin01)</b> · วิทยาลัยเทคนิคอุทัยธานี มีเรื่องแจ้งซ่อมทั้งหมด <b>${total} รายการ</b> (เรื่องใหม่รอรับ ${newCnt} รายการ) สามารถตรวจสอบและแจ้งผลการดำเนินงานได้ทันที</span>
+        </div>
+      </div>
+      <div class="fx-hero-actions">
+        <a class="ta-btn ta-btn--primary" href="#tickets" style="background:#0f766e;border-color:#0f766e"><i data-lucide="clipboard-list"></i>เช็คเรื่องทั้งหมด (${total})</a>
+        <button type="button" class="ta-btn ta-btn--secondary" id="btnHeroAdminLogout"><i data-lucide="log-out"></i>ออกจากระบบ</button>
+      </div>
+    </div>`;
+  }
+  if (S.isLoggedIn) {
+    return `<div class="fx-hero-banner">
+      <div class="fx-hero-content">
+        <div class="fx-hero-tag"><span class="ta-dot ta-dot--success"></span><span>เข้าสู่ระบบนักศึกษา/บุคลากรแล้ว · ${thaiDateNow()}</span></div>
+        <h2 class="fx-hero-title">สวัสดี, ${esc(S.studentName)} 🎓</h2>
+        <div class="fx-hero-desc">
+          <span>เลขประจำตัวนักศึกษา 11 หลัก: <span class="fx-student-badge"><i data-lucide="id-card" style="width:12px;height:12px"></i>${esc(S.studentId)}</span></span>
+          ${S.studentClass ? '<span>· แผนก/ห้อง: <b>' + esc(S.studentClass) + '</b></span>' : ''}
+        </div>
+      </div>
+      <div class="fx-hero-actions">
+        <a class="ta-btn ta-btn--primary" href="#new"><i data-lucide="plus"></i>แจ้งซ่อมใหม่</a>
+        <button type="button" class="ta-btn ta-btn--secondary" id="btnHeroProfile"><i data-lucide="user"></i>บัตรประจำตัว</button>
+      </div>
+    </div>`;
+  }
+  return `<div class="fx-hero-banner">
+    <div class="fx-hero-content">
+      <div class="fx-hero-tag"><span class="ta-dot ta-dot--warning"></span><span>วิทยาลัยเทคนิคอุทัยธานี</span></div>
+      <h2 class="fx-hero-title">ระบบแจ้งซ่อมอาคารสถานที่สถานศึกษา 🏫</h2>
+      <p class="fx-hero-desc">พบเห็นอุปกรณ์ชำรุด อาคารสถานที่เสียหาย สามารถแจ้งเรื่องได้ทันที โปรดระบุเลขประจำตัวนักเรียน 11 หลัก หรือเข้าสู่ระบบผู้ดูแลระบบเพื่อตรวจสอบและแจ้งผล</p>
+    </div>
+    <div class="fx-hero-actions">
+      <button type="button" class="ta-btn ta-btn--primary" id="btnHeroLogin"><i data-lucide="log-in"></i>เข้าสู่ระบบ (11 หลัก / Admin)</button>
+      <a class="ta-btn ta-btn--secondary" href="#new"><i data-lucide="plus"></i>แจ้งซ่อมทั่วไป</a>
+    </div>
+  </div>`;
+}
+
+/* ================= navigation ================= */
+function navItems() {
+  if (S.isAdmin) {
+    const T = S.tickets;
+    return [
+      ['Workspace'],
+      ['dashboard', 'layout-dashboard', 'ภาพรวม'],
+      ['tickets', 'clipboard-list', 'เรื่องแจ้งซ่อมทั้งหมด', T.filter(t => t.status === 'new').length],
+      ['approvals', 'file-check', 'รออนุมัติจัดซื้อ', T.filter(t => t.status === 'wait_approve').length],
+      ['new', 'circle-plus', 'แจ้งเรื่องใหม่'],
+      ['Settings'],
+      ['catalog', 'package', 'ราคากลางวัสดุ']
+    ];
+  }
+  const k = roleKind(); const T = S.tickets;
+  const mine = T.filter(t => t.reporterId === S.me.id || (S.studentId && (t.studentId === S.studentId || t.reporterId === S.studentId)));
+  if (k === 'reporter') return [
+    ['Workspace'], ['dashboard', 'layout-dashboard', 'ภาพรวม'], ['new', 'circle-plus', 'แจ้งซ่อม'], ['tickets', 'clipboard-list', 'รายการของฉัน', mine.filter(t => t.status === 'done').length]
+  ];
+  if (k === 'facility') return [
+    ['Workspace'], ['dashboard', 'layout-dashboard', 'ภาพรวม'], ['tickets', 'clipboard-list', 'รายการแจ้งซ่อม', T.filter(t => t.status === 'new').length],
+    ['approvals', 'file-check', 'รออนุมัติจัดซื้อ', T.filter(t => t.status === 'wait_approve').length], ['new', 'circle-plus', 'แจ้งซ่อมแทนผู้ใช้'],
+    ['Settings'], ['catalog', 'package', 'ราคากลางวัสดุ']
+  ];
+  const d = myDept();
+  return [
+    ['Workspace'], ['mywork', 'hammer', 'งานของแผนก', T.filter(t => t.dept === d && ['assigned', 'purchasing'].includes(t.status)).length],
+    ['dashboard', 'layout-dashboard', 'ภาพรวม'], ['new', 'circle-plus', 'แจ้งซ่อม'], ['Reference'], ['catalog', 'package', 'ราคากลางวัสดุ']
+  ];
+}
+function renderNav() {
+  $('#nav').innerHTML = navItems().map(it => it.length === 1 ? `<div class="ta-nav__section">${it[0]}</div>`
+    : `<a class="ta-nav__item${S.view === it[0] ? ' is-active' : ''}" href="#${it[0]}"${S.view === it[0] ? ' aria-current="page"' : ''}><i data-lucide="${it[1]}"></i><span class="ta-nav__label">${it[2]}</span>${it[3] ? `<span class="ta-count">${it[3]}</span>` : ''}</a>`).join('');
+  icons();
+}
+function validViews() { return navItems().filter(i => i.length > 1).map(i => i[0]); }
+function route() {
+  const h = (location.hash || '').replace('#', '');
+  const vv = validViews();
+  S.view = vv.includes(h) ? h : vv[roleKind() === 'tech' ? 0 : 0];
+  if (roleKind() === 'tech' && !vv.includes(h)) S.view = 'mywork';
+  if (roleKind() !== 'tech' && !vv.includes(h)) S.view = 'dashboard';
+  $('#app').classList.remove('is-nav-open');
+  renderNav(); render();
+  $('.ta-app__main').scrollTop = 0;
+}
+
+/* ================= views ================= */
+function render() {
+  const v = $('#view'); const fn = { dashboard: viewDashboard, new: viewNew, tickets: viewTickets, approvals: viewTickets, mywork: viewTickets, catalog: viewCatalog }[S.view] || viewDashboard;
+  v.innerHTML = fn(); icons(); bindView();
+  updateTopUser();
+}
+function scoped() {
+  if (S.isAdmin) return S.tickets;
+  const k = roleKind();
+  if (k === 'reporter') return S.tickets.filter(t => t.reporterId === S.me.id || (S.studentId && (t.studentId === S.studentId || t.reporterId === S.studentId)));
+  if (k === 'tech') return S.tickets.filter(t => t.dept === myDept());
+  return S.tickets;
+}
+function header(title, desc, crumbs, actions) {
+  return `<div class="ta-page-header"><div><nav class="ta-breadcrumb"><span>ระบบแจ้งซ่อม</span><i data-lucide="chevron-right"></i><span>${crumbs}</span></nav><h1 class="ta-page-title">${title}</h1>${desc ? `<p class="ta-page-desc">${desc}</p>` : ''}</div><div class="ta-row">${actions || ''}</div></div>`;
+}
+function stat(over, icon, val, sub) { return `<div class="ta-stat"><div class="ta-stat__top"><span class="ta-overline">${over}</span><i data-lucide="${icon}"></i></div><div class="ta-stat__value">${val}</div><div class="ta-stat__delta">${sub}</div></div>`; }
+function listItem(t) {
+  const c = catOf(t.cat); const est = calc(t).total;
+  return `<a class="ta-list-item" data-open="${esc(t.id)}"><div class="ta-list-item__main"><div class="ta-list-item__top"><span class="ta-list-item__title">${esc(t.title)}</span><span class="ta-list-item__time">${ago(t.updatedAt || t.createdAt)}</span></div>
+  <div class="ta-list-item__meta"><i data-lucide="map-pin"></i>${esc(locText(t))}</div>
+  <div class="ta-list-item__tags">${badge(t.status)}${t.priority !== 'normal' ? prioBadge(t.priority) : ''}<span class="ta-badge"><i data-lucide="${c.icon}"></i>${esc(deptName(t.dept))}</span>${est ? `<span class="ta-mono ta-subtle hide-sm">${baht(est)}</span>` : ''}<span class="ta-list-item__ref">${esc(t.code)}</span></div></div></a>`;
+}
+const locText = t => [t.building, t.floor ? 'ชั้น ' + t.floor : '', t.room].filter(Boolean).join(' · ');
+
+function viewDashboard() {
+  const T = scoped(); const k = roleKind();
+  const now = new Date(); const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const nNew = T.filter(t => t.status === 'new').length;
+  const nAct = T.filter(t => ACTIVE.includes(t.status)).length;
+  const nDoneM = T.filter(t => ['done', 'closed'].includes(t.status) && doneAt(t) >= monthStart).length;
+  const cost = T.filter(t => t.status !== 'rejected').reduce((a, t) => a + calc(t).total, 0);
+  const title = k === 'reporter' ? (S.isLoggedIn ? 'ภาพรวมการแจ้งซ่อมของ ' + S.studentName : 'ภาพรวมงานแจ้งซ่อมของฉัน') : k === 'tech' ? 'ภาพรวม · ' + deptName(myDept()) : 'ภาพรวมงานซ่อมบำรุง';
+  let html = header(title, k === 'reporter' ? 'ติดตามสถานะงานที่คุณแจ้งไว้ ระบบจะแจ้งเตือนเมื่อสถานะเปลี่ยน' : 'สรุปสถานะงานแจ้งซ่อมทั้งหมด', 'ภาพรวม',
+    `<a class="ta-btn ta-btn--primary" href="#new"><i data-lucide="plus"></i>แจ้งซ่อม</a>`);
+  html = heroBanner() + html;
+  html += `<div class="ta-grid ta-grid--4" style="margin-bottom:16px">
+    ${stat('Pending', 'inbox', nNew, 'รอตรวจสอบ')}
+    ${stat('In progress', 'hammer', nAct, 'กำลังดำเนินการ')}
+    ${stat('Completed', 'circle-check', nDoneM, 'ซ่อมเสร็จเดือนนี้')}
+    ${stat('Estimated cost', 'calculator', baht(cost), 'ประเมินรวม ' + T.length + ' งาน')}
+  </div>`;
+  const recent = T.slice(0, 8);
+  const left = `<div class="fx-list-card"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="history"></i>Recent requests</span><div class="ta-card__actions"><a class="ta-btn ta-btn--ghost ta-btn--sm" href="#${k === 'tech' ? 'mywork' : 'tickets'}">ดูทั้งหมด<i data-lucide="arrow-right"></i></a></div></div>
+    ${recent.length ? '<div class="ta-list">' + recent.map(listItem).join('') + '</div>' : emptyBlock('ยังไม่มีงานแจ้งซ่อม', 'เริ่มแจ้งซ่อมได้ที่ปุ่ม "แจ้งซ่อม"')}</div>`;
+  let right = '';
+  if (k === 'reporter') {
+    right = `<div class="ta-card"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="route"></i>How it works</span></div><div class="ta-card__body">${flowList()}</div></div>`;
+  } else {
+    const depts = Object.keys(DEPTS).filter(d => k !== 'tech' || d === myDept());
+    right = `<div class="ta-table-wrap"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="building-2"></i>By department</span></div><table class="ta-table"><thead><tr><th>แผนก</th><th class="ta-num">รอ/ซ่อม</th><th class="ta-num">เสร็จ</th></tr></thead><tbody>
+      ${depts.map(d => { const L = S.tickets.filter(t => t.dept === d); return `<tr class="fx-empty-row"><td><span class="fx-dept-name"><i data-lucide="${DEPTS[d].icon}"></i>${DEPTS[d].name}</span></td><td class="ta-num">${L.filter(t => ACTIVE.includes(t.status) || t.status === 'new').length}</td><td class="ta-num">${L.filter(t => ['done', 'closed'].includes(t.status)).length}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+  }
+  html += `<div class="ta-grid ta-grid--main-aside" style="align-items:start">${left}<div class="ta-stack">${right}</div></div>`;
+  return html;
+}
+const doneAt = t => { const h = (t.history || []).filter(x => x.s === 'done').pop(); return h ? h.t : 0; };
+function emptyBlock(title, text) { return `<div class="ta-empty"><div class="ta-empty__icon"><i data-lucide="clipboard-list"></i></div><div class="ta-empty__title">${title}</div><div class="ta-empty__text">${text}</div></div>`; }
+function flowList() {
+  return `<ol class="fx-flow">
+  <li><span class="fx-flow__n">1</span><div><b>แจ้งซ่อม</b>ระบุหมวดงาน สถานที่ และแนบรูป</div></li>
+  <li><span class="fx-flow__n">2</span><div><b>งานอาคารสถานที่ตรวจสอบ</b>รับเรื่องและส่งต่อแผนกที่รับผิดชอบ</div></li>
+  <li><span class="fx-flow__n">3</span><div><b>ช่างดำเนินการ</b>ประเมินวัสดุและราคา ขออนุมัติจัดซื้อถ้าจำเป็น</div></li>
+  <li><span class="fx-flow__n">4</span><div><b>แจ้งซ่อมเสร็จ</b>คุณได้รับการแจ้งเตือนในแอป</div></li>
+  <li><span class="fx-flow__n">5</span><div><b>ยืนยันและปิดงาน</b>ตรวจผลงานแล้วให้คะแนน</div></li></ol>`;
+}
+
+function viewNew() {
+  const k = roleKind();
+  let studentNotice = '';
+  if (S.isLoggedIn) {
+    studentNotice = `<div class="fx-student-tag-banner" style="margin-bottom:16px"><i data-lucide="badge-check" style="width:20px;height:20px;color:var(--primary);flex:none"></i><div>ข้อมูลนักเรียนผู้แจ้ง: <b>${esc(S.studentName)}</b> · เลขประจำตัว 11 หลัก: <b>${esc(S.studentId)}</b>${S.studentClass ? ' (' + esc(S.studentClass) + ')' : ''}</div></div>`;
+  } else {
+    studentNotice = `<div class="ta-alert ta-alert--warning" style="margin-bottom:16px;align-items:center"><i data-lucide="circle-alert" style="flex:none"></i><div style="flex:1">คุณยังไม่ได้เข้าสู่ระบบด้วยเลขประจำตัวนักเรียน 11 หลัก</div><button type="button" class="ta-btn ta-btn--ghost ta-btn--sm" id="btnFormLogin" style="font-weight:600"><i data-lucide="log-in"></i>เข้าสู่ระบบ (11 หลัก)</button></div>`;
+  }
+
+  return header('แจ้งซ่อม', 'กรอกข้อมูลให้ครบ งานอาคารสถานที่จะตรวจสอบและส่งต่อแผนกที่เกี่ยวข้อง', 'แจ้งซ่อม') +
+  `<div class="ta-grid ta-grid--main-aside" style="align-items:start"><form class="ta-card fx-input-16" id="newForm" novalidate>
+    <div class="ta-card__header"><span class="ta-overline"><i data-lucide="clipboard-pen"></i>Repair request</span></div>
+    <div class="ta-card__body ta-stack">
+      ${studentNotice}
+      <div class="ta-field"><span class="ta-label">หมวดงาน<span class="ta-req">*</span></span>
+        <div class="fx-cats" role="radiogroup">${CATS.map(c => `
+          <button type="button" class="fx-cat" role="radio" aria-checked="false" data-cat="${c.id}">
+            <span class="fx-cat-icon"><i data-lucide="${c.icon}"></i></span>
+            <span>${c.name}</span>
+          </button>`).join('')}</div>
+        <div class="ta-error fx-hide" id="errCat"><i data-lucide="circle-alert"></i>เลือกหมวดงาน</div></div>
+      <div class="fx-route fx-hide" id="routeHint"><i data-lucide="send"></i><span>งานนี้จะส่งต่อให้ <b id="routeDept"></b> หลังงานอาคารสถานที่ตรวจสอบ</span></div>
+      <div class="ta-field"><label class="ta-label" for="fTitle">เรื่องที่แจ้ง<span class="ta-req">*</span></label><input class="ta-input" id="fTitle" maxlength="120" placeholder="เช่น ประตูห้องเรียนปิดไม่สนิท หรือ โปรเจกเตอร์เปิดไม่ติด"><div class="ta-error fx-hide" id="errTitle"><i data-lucide="circle-alert"></i>กรอกเรื่องที่แจ้ง</div></div>
+      <div class="ta-field"><label class="ta-label" for="fDetail">รายละเอียดอาการ</label><textarea class="ta-textarea" id="fDetail" maxlength="2000" placeholder="อาการที่พบ เริ่มเป็นเมื่อไร มีผลต่อการใช้งานอย่างไร"></textarea></div>
+      <div class="fx-form-grid">
+        <div class="ta-field"><label class="ta-label" for="fBuilding">อาคาร<span class="ta-req">*</span></label><select class="ta-select" id="fBuilding"><option value="">เลือกอาคาร</option>${BUILDINGS.map(b => `<option>${esc(b)}</option>`).join('')}</select><div class="ta-error fx-hide" id="errBuilding"><i data-lucide="circle-alert"></i>เลือกอาคาร</div></div>
+        <div class="ta-field"><label class="ta-label" for="fFloor">ชั้น</label><input class="ta-input" id="fFloor" maxlength="10" placeholder="เช่น 3"></div>
+        <div class="ta-field"><label class="ta-label" for="fRoom">ห้อง / จุดที่พบ<span class="ta-req">*</span></label><input class="ta-input" id="fRoom" maxlength="80" placeholder="เช่น ห้อง 305"><div class="ta-error fx-hide" id="errRoom"><i data-lucide="circle-alert"></i>ระบุห้องหรือจุดที่พบ</div></div>
+      </div>
+      <div class="ta-field"><span class="ta-label">ความเร่งด่วน</span><div class="ta-pills" id="fPrio">${Object.keys(PRIORITY).map(p => `<button type="button" class="ta-pill${p === 'normal' ? ' is-active' : ''}" aria-pressed="${p === 'normal'}" data-prio="${p}">${PRIORITY[p].label}</button>`).join('')}</div><span class="ta-help">ด่วนมาก = กระทบความปลอดภัยหรือใช้งานไม่ได้เลย เช่น ไฟช็อต น้ำรั่วมาก</span></div>
+      <div class="fx-form-grid fx-form-grid--2">
+        <div class="ta-field"><label class="ta-label" for="fName">ชื่อผู้แจ้ง<span class="ta-req">*</span></label><input class="ta-input" id="fName" maxlength="80" value="${esc(k === 'reporter' ? (S.studentName || S.me.name) : '')}" placeholder="ชื่อ-นามสกุล"><div class="ta-error fx-hide" id="errName"><i data-lucide="circle-alert"></i>กรอกชื่อผู้แจ้ง</div></div>
+        <div class="ta-field"><label class="ta-label" for="fPhone">เบอร์ติดต่อ / เบอร์ภายใน</label><input class="ta-input" id="fPhone" maxlength="30" inputmode="tel" value="${esc(k === 'reporter' ? lsGet('fx-phone', '') : '')}" placeholder="เช่น 08x-xxx-xxxx หรือ เบอร์ภายใน"></div>
+      </div>
+      <div class="ta-field"><span class="ta-label">รูปภาพประกอบ</span><div class="fx-photo"><span class="ta-btn ta-btn--secondary fx-file"><i data-lucide="image"></i>เลือกรูป<input type="file" accept="image/*" id="fPhoto"></span><span id="photoPrev" class="ta-help">ไม่บังคับ · ระบบย่อรูปให้อัตโนมัติ</span></div></div>
+    </div>
+    <div class="ta-card__footer"><span class="ta-help">หลังส่ง คุณจะได้รับเลขที่ใบแจ้งซ่อมสำหรับติดตามงาน</span><div class="ta-card__actions"><a class="ta-btn ta-btn--ghost" href="#dashboard">ยกเลิก</a><button class="ta-btn ta-btn--primary" type="submit" id="btnSubmit"><i data-lucide="send"></i>ส่งแจ้งซ่อม</button></div></div>
+  </form>
+  <div class="ta-stack"><div class="ta-card"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="route"></i>What happens next</span></div><div class="ta-card__body">${flowList()}</div></div></div></div>`;
+}
+
+function viewTickets() {
+  const k = roleKind();
+  let T = scoped();
+  let title = k === 'reporter' ? 'รายการแจ้งซ่อมของฉัน' : 'รายการแจ้งซ่อม'; let crumb = 'รายการ';
+  if (S.view === 'approvals') { T = T.filter(t => t.status === 'wait_approve'); title = 'รออนุมัติจัดซื้อวัสดุ'; crumb = 'อนุมัติจัดซื้อ'; }
+  if (S.view === 'mywork') { title = 'งานของ ' + deptName(myDept()); crumb = 'งานของแผนก'; }
+  const groups = [['all', 'ทั้งหมด', () => true], ['new', 'รอตรวจสอบ', t => t.status === 'new'], ['active', 'กำลังดำเนินการ', t => ACTIVE.includes(t.status)], ['done', 'ซ่อมเสร็จ', t => t.status === 'done'], ['closed', 'ปิดงาน/ยกเลิก', t => ['closed', 'rejected'].includes(t.status)]];
+  if (S.view === 'mywork') groups.splice(1, 1);
+  if (S.view === 'approvals') groups.length = 1;
+  if (!groups.find(g => g[0] === S.filter)) S.filter = 'all';
+  let rows = T.filter((groups.find(g => g[0] === S.filter) || groups[0])[2]);
+  if (S.deptFilter !== 'all' && k === 'facility') rows = rows.filter(t => t.dept === S.deptFilter);
+  const q = S.q.trim().toLowerCase();
+  if (q) rows = rows.filter(t => [t.code, t.title, t.detail, t.building, t.room, t.reporterName, deptName(t.dept)].join(' ').toLowerCase().includes(q));
+  const toolbar = `<div class="ta-table-toolbar"><div class="ta-pills">${groups.map(g => `<button class="ta-pill${S.filter === g[0] ? ' is-active' : ''}" data-filter="${g[0]}">${g[1]} <span class="ta-pill__count">${T.filter(g[2]).length}</span></button>`).join('')}</div>
+    ${k === 'facility' && S.view !== 'approvals' ? `<div style="margin-left:auto;min-width:200px"><select class="ta-select" id="deptFilter" style="height:32px;font-size:14px"><option value="all">ทุกแผนก</option>${Object.keys(DEPTS).map(d => `<option value="${d}"${S.deptFilter === d ? ' selected' : ''}>${DEPTS[d].name}</option>`).join('')}</select></div>` : ''}</div>`;
+  const table = `<table class="ta-table"><thead><tr><th class="hide-sm">เลขที่</th><th>เรื่อง</th><th class="hide-sm">แผนก</th><th class="hide-sm">ความเร่งด่วน</th><th>สถานะ</th><th class="hide-sm">แจ้งเมื่อ</th><th class="ta-num hide-sm">ประเมิน (บาท)</th></tr></thead><tbody>
+    ${rows.length ? rows.map(t => `<tr data-open="${esc(t.id)}"><td class="ta-id hide-sm">${esc(t.code)}</td><td><div class="fx-title-cell">${esc(t.title)}</div><div class="ta-cell-sub"><span class="show-sm fx-code" style="font-size:12px">${esc(t.code)} · </span>${esc(locText(t))}${k !== 'reporter' ? ' · ' + esc(t.reporterName) : ''}</div></td><td class="hide-sm">${esc(deptName(t.dept))}</td><td class="hide-sm">${prioBadge(t.priority)}</td><td>${badge(t.status)}</td><td class="hide-sm ta-mono ta-subtle">${ago(t.createdAt)}</td><td class="ta-num hide-sm">${calc(t).total ? money(calc(t).total) : '-'}</td></tr>`).join('')
+    : `<tr class="fx-empty-row"><td colspan="7">${emptyBlock(q ? 'ไม่พบรายการที่ค้นหา' : 'ไม่มีรายการในกลุ่มนี้', q ? 'ลองค้นด้วยเลขที่ใบแจ้งซ่อมหรือชื่อห้อง' : 'งานใหม่จะแสดงที่นี่ทันทีที่มีการแจ้ง')}</td></tr>`}
+  </tbody></table><div class="ta-table-footer"><span>แสดง <span class="ta-mono">${rows.length}</span> จาก <span class="ta-mono">${T.length}</span> รายการ</span>${q ? `<button class="ta-btn ta-btn--ghost ta-btn--sm" id="clearQ"><i data-lucide="x"></i>ล้างคำค้น "${esc(S.q)}"</button>` : ''}</div>`;
+  return header(title, '', crumb, `<a class="ta-btn ta-btn--primary" href="#new"><i data-lucide="plus"></i>แจ้งซ่อม</a>`) + `<div class="ta-table-wrap">${toolbar}${table}</div>`;
+}
+
+function viewCatalog() {
+  const canEdit = roleKind() === 'facility';
+  const items = S.catalog;
+  return header('ราคากลางวัสดุอุปกรณ์', 'ใช้เป็นราคาเริ่มต้นเมื่อช่างเพิ่มรายการวัสดุในใบประเมิน ' + (canEdit ? 'แก้ราคาแล้วกด "บันทึกราคา"' : 'แก้ไขได้โดยงานอาคารสถานที่'), 'ราคากลางวัสดุ',
+    canEdit ? `<button class="ta-btn ta-btn--secondary" id="catAdd"><i data-lucide="plus"></i>เพิ่มรายการ</button><button class="ta-btn ta-btn--primary" id="catSave"><i data-lucide="save"></i>บันทึกราคา</button>` : '') +
+  `<div class="ta-table-wrap"><table class="ta-table" id="catTable"><thead><tr><th>แผนก</th><th>รายการ</th><th>หน่วย</th><th class="ta-num">ราคาต่อหน่วย (บาท)</th>${canEdit ? '<th></th>' : ''}</tr></thead><tbody>
+  ${items.map((m, i) => `<tr class="fx-empty-row" data-i="${i}"><td>${canEdit ? `<select class="ta-select fx-catalog-input" style="width:190px;text-align:left" data-k="dept">${Object.keys(DEPTS).map(d => `<option value="${d}"${m.dept === d ? ' selected' : ''}>${DEPTS[d].name}</option>`).join('')}</select>` : esc(deptName(m.dept))}</td>
+  <td>${canEdit ? `<input class="ta-input fx-catalog-input" style="width:100%;text-align:left;font-family:var(--font-sans)!important" data-k="name" value="${esc(m.name)}">` : esc(m.name)}</td>
+  <td>${canEdit ? `<input class="ta-input fx-catalog-input" style="width:80px;text-align:left;font-family:var(--font-sans)!important" data-k="unit" value="${esc(m.unit)}">` : esc(m.unit)}</td>
+  <td class="ta-num">${canEdit ? `<input class="ta-input fx-catalog-input" type="number" min="0" step="0.01" data-k="price" value="${num(m.price)}">` : money(m.price)}</td>
+  ${canEdit ? `<td><button class="ta-btn ta-btn--ghost ta-btn--icon ta-btn--sm" data-catdel="${i}" aria-label="ลบรายการ"><i data-lucide="trash-2"></i></button></td>` : ''}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ================= view bindings ================= */
+function bindView() {
+  $$('#view [data-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openTicket(el.dataset.open); }));
+  $$('#view [data-filter]').forEach(el => el.addEventListener('click', () => { S.filter = el.dataset.filter; render(); }));
+  const df = $('#deptFilter'); if (df) df.addEventListener('change', () => { S.deptFilter = df.value; render(); });
+  const cq = $('#clearQ'); if (cq) cq.addEventListener('click', () => { S.q = ''; $('#q').value = ''; render(); });
+  const bhl = $('#btnHeroLogin'); if (bhl) bhl.onclick = () => openLoginModal(true);
+  const bhp = $('#btnHeroProfile'); if (bhp) bhp.onclick = () => openProfileModal();
+  const bfl = $('#btnFormLogin'); if (bfl) bfl.onclick = () => openLoginModal(true);
+  const bhal = $('#btnHeroAdminLogout'); if (bhal) bhal.onclick = () => logoutAdmin();
+  if (S.view === 'new') bindNew();
+  if (S.view === 'catalog') bindCatalog();
+}
+function bindNew() {
+  const f = $('#newForm'); let cat = null, prio = 'normal', photo = '';
+  const bfl = $('#btnFormLogin'); if (bfl) bfl.onclick = () => openLoginModal(true);
+  $$('.fx-cat', f).forEach(b => b.addEventListener('click', () => {
+    $$('.fx-cat', f).forEach(x => { x.classList.remove('is-selected'); x.setAttribute('aria-checked', 'false'); });
+    b.classList.add('is-selected'); b.setAttribute('aria-checked', 'true'); cat = b.dataset.cat;
+    $('#routeHint').classList.remove('fx-hide'); $('#routeDept').textContent = deptName(catOf(cat).dept); $('#errCat').classList.add('fx-hide');
+  }));
+  $$('[data-prio]', f).forEach(b => b.addEventListener('click', () => { $$('[data-prio]', f).forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true'); prio = b.dataset.prio; }));
+  $('#fPhoto').addEventListener('change', async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try { photo = await shrink(file); $('#photoPrev').innerHTML = `<img src="${photo}" alt="รูปที่แนบ"> <button type="button" class="ta-btn ta-btn--ghost ta-btn--sm" id="rmPhoto"><i data-lucide="x"></i>เอารูปออก</button>`; icons();
+      $('#rmPhoto').onclick = () => { photo = ''; $('#fPhoto').value = ''; $('#photoPrev').textContent = 'ไม่บังคับ · ระบบย่อรูปให้อัตโนมัติ'; };
+    } catch (err) { toast({ title: 'อ่านรูปไม่สำเร็จ', text: 'ลองเลือกไฟล์ JPG หรือ PNG', tone: 'danger' }); }
+  });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const errs = { errCat: !cat, errTitle: !v('#fTitle'), errBuilding: !v('#fBuilding'), errRoom: !v('#fRoom'), errName: !v('#fName') };
+    Object.keys(errs).forEach(k => { $('#' + k).classList.toggle('fx-hide', !errs[k]); const inp = { errTitle: '#fTitle', errBuilding: '#fBuilding', errRoom: '#fRoom', errName: '#fName' }[k]; if (inp) $(inp).setAttribute('aria-invalid', errs[k] ? 'true' : 'false'); });
+    if (Object.values(errs).some(Boolean)) { toast({ title: 'กรอกข้อมูลยังไม่ครบ', text: 'ตรวจสอบช่องที่มีเครื่องหมาย *', tone: 'danger', timeout: 4000 }); return; }
+    const now = Date.now(); const code = newCode();
+    if (roleKind() === 'reporter') { S.me.name = v('#fName'); lsSet('fx-name', S.me.name); lsSet('fx-phone', v('#fPhone')); }
+    const t = { id: code, code, title: v('#fTitle'), detail: v('#fDetail'), cat, dept: catOf(cat).dept, building: v('#fBuilding'), floor: v('#fFloor'), room: v('#fRoom'), priority: prio,
+      reporterId: S.me.id, reporterName: v('#fName'), reporterPhone: v('#fPhone'), studentId: S.studentId || '', studentClass: S.studentClass || '', photo, status: 'new', technician: '', materials: [], labor: 0, vat: false, rating: 0,
+      createdAt: now, updatedAt: now, history: [{ t: (S.mine.add(now), now), s: 'new', by: v('#fName') + (S.studentId ? ` (รหัส: ${S.studentId})` : ''), role: roleKind(), text: 'แจ้งซ่อมใหม่' + (S.studentId ? ` · รหัสประจำตัว ${S.studentId}` : ''), note: '' }] };
+    const btn = $('#btnSubmit'); btn.disabled = true;
+    try { await Repo.create(t); toast({ title: 'ส่งแจ้งซ่อมแล้ว', text: 'เลขที่ ' + code + ' · ติดตามสถานะได้ที่รายการแจ้งซ่อม', tone: 'success' }); location.hash = roleKind() === 'tech' ? 'mywork' : 'tickets'; setTimeout(() => openTicket(code), 50); }
+    catch (err) { btn.disabled = false; writeError(err); }
+  });
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const max = 900; let { width: w, height: h } = img; const r = Math.min(1, max / Math.max(w, h)); w = Math.round(w * r); h = Math.round(h * r);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
+      let q = 0.72, out = c.toDataURL('image/jpeg', q); while (out.length > 180000 && q > 0.3) { q -= 0.1; out = c.toDataURL('image/jpeg', q); } res(out); };
+    img.onerror = rej; img.src = url;
+  });
+}
+function bindCatalog() {
+  const tb = $('#catTable'); if (!tb || roleKind() !== 'facility') return;
+  const read = () => $$('tbody tr', tb).map((tr, i) => { const o = Object.assign({}, S.catalog[i]); $$('[data-k]', tr).forEach(inp => { o[inp.dataset.k] = inp.dataset.k === 'price' ? num(inp.value) : inp.value.trim(); }); return o; });
+  $$('[data-catdel]', tb).forEach(b => b.addEventListener('click', () => { const L = read(); L.splice(+b.dataset.catdel, 1); S.catalog = L; render(); }));
+  $('#catAdd').addEventListener('click', () => { const L = read(); L.push({ id: 'c' + Date.now().toString(36), dept: 'building', name: '', unit: 'ชิ้น', price: 0 }); S.catalog = L; render(); const last = $$('#catTable [data-k="name"]').pop(); last && last.focus(); });
+  $('#catSave').addEventListener('click', async () => { const L = read().filter(m => m.name); try { await Repo.saveCatalog(L); S.catalog = L; toast({ title: 'บันทึกราคากลางแล้ว', text: L.length + ' รายการ', tone: 'success' }); } catch (e) { writeError(e); } });
+}
+
+/* ================= ticket detail ================= */
+function openTicket(id) { S.openId = id; S.panel = null; S.draftMat = null; renderModal(); }
+function closeModal(cb) {
+  const ov = $('#ov');
+  if (!ov || ov.classList.contains('is-closing')) {
+    S.openId = null; S.panel = null; S.draftMat = null;
+    const root = $('#modalRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+    return;
+  }
+  ov.classList.add('is-closing');
+  setTimeout(() => {
+    S.openId = null; S.panel = null; S.draftMat = null;
+    const root = $('#modalRoot');
+    if (root) root.innerHTML = '';
+    unlockBackground();
+    if (typeof cb === 'function') cb();
+  }, 190);
+}
+const cur = () => S.tickets.find(t => t.id === S.openId);
+function perms(t) {
+  const k = roleKind(); const fac = S.isAdmin || k === 'facility'; const tech = fac || (k === 'tech' && t.dept === myDept());
+  const own = t.reporterId === S.me.id || (S.studentId && (t.studentId === S.studentId || t.reporterId === S.studentId));
+  return { fac, tech, own, editMat: tech && ['assigned', 'in_progress'].includes(t.status) || fac && !['closed', 'rejected', 'done'].includes(t.status) };
+}
+function actionsFor(t) {
+  const p = perms(t); const a = [];
+  if (S.isAdmin || p.fac) {
+    a.push(['report', 'primary', 'megaphone', '📢 แจ้งผลการดำเนินงาน / อัปเดตสถานะ']);
+  }
+  if (p.fac && t.status === 'new') { a.push(['assign', 'primary', 'send', 'รับเรื่องและส่งต่อแผนก']); a.push(['reject', 'ghost', 'circle-x', 'ยกเลิกคำขอ']); }
+  if (p.fac && t.status === 'assigned') a.push(['assign', 'secondary', 'shuffle', 'เปลี่ยนแผนก']);
+  if (p.tech && t.status === 'assigned') a.push(['start', 'primary', 'hammer', 'รับงาน เริ่มซ่อม']);
+  if (p.tech && t.status === 'in_progress') { a.push(['request', 'secondary', 'shopping-cart', 'ขออนุมัติจัดซื้อวัสดุ']); a.push(['done', 'primary', 'circle-check', 'แจ้งซ่อมเสร็จ']); }
+  if (p.fac && t.status === 'wait_approve') { a.push(['deny', 'ghost', 'undo-2', 'ไม่อนุมัติ']); a.push(['approve', 'primary', 'file-check', 'อนุมัติจัดซื้อ']); }
+  if (p.tech && t.status === 'purchasing') a.push(['received', 'primary', 'package-check', 'ได้รับวัสดุแล้ว ซ่อมต่อ']);
+  if ((p.own || p.fac) && t.status === 'done') { a.push(['reopen', 'ghost', 'rotate-ccw', 'ยังไม่เรียบร้อย']); a.push(['close', 'primary', 'check-check', 'ยืนยันงานเสร็จ ปิดงาน']); }
+  return a;
+}
+function stepsBar(t) {
+  const st = STATUS[t.status]; const idx = st.step;
+  return `<div class="fx-steps${idx < 0 ? ' is-rejected' : ''}">${STEPS.map((s, i) => `<div class="fx-step${idx >= 0 && i < idx ? ' is-done' : ''}${i === idx ? ' is-current' : ''}${idx === 4 && i === 4 ? ' is-done' : ''}"><div class="fx-step__bar"></div>${s}</div>`).join('')}</div>`;
+}
+function matSection(t, p) {
+  const editing = !!S.draftMat;
+  const mats = editing ? S.draftMat.materials : (t.materials || []);
+  const view = editing ? S.draftMat : t; const c = calc(view);
+  const opts = Object.keys(DEPTS).map(d => { const L = S.catalog.filter(m => m.dept === d); return L.length ? `<optgroup label="${DEPTS[d].name}">${L.map(m => `<option value="${esc(m.id)}">${esc(m.name)} · ${baht(m.price)}/${esc(m.unit)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  const rows = mats.length ? mats.map((m, i) => editing
+    ? `<tr data-mi="${i}"><td><input class="ta-input" data-mk="name" value="${esc(m.name)}" placeholder="ชื่อวัสดุ"></td><td><input class="ta-input ta-num w-qty" type="number" min="0" step="1" data-mk="qty" value="${num(m.qty)}"></td><td><input class="ta-input w-unit" data-mk="unit" value="${esc(m.unit)}"></td><td><input class="ta-input ta-num w-price" type="number" min="0" step="0.01" data-mk="price" value="${num(m.price)}"></td><td class="ta-num" data-line>${money(num(m.qty) * num(m.price))}</td><td><button class="ta-btn ta-btn--ghost ta-btn--icon ta-btn--sm" data-mdel="${i}" aria-label="ลบ"><i data-lucide="trash-2"></i></button></td></tr>`
+    : `<tr><td>${esc(m.name)}</td><td class="ta-num">${num(m.qty)}</td><td>${esc(m.unit)}</td><td class="ta-num">${money(m.price)}</td><td class="ta-num">${money(num(m.qty) * num(m.price))}</td></tr>`).join('')
+    : `<tr><td colspan="${editing ? 6 : 5}" class="ta-subtle" style="padding:14px 8px">ยังไม่มีรายการวัสดุ${p.editMat && !editing ? ' · กด "แก้ไขใบประเมิน" เพื่อเพิ่ม' : ''}</td></tr>`;
+  return `<div class="ta-row" style="justify-content:space-between;margin:20px 0 8px"><h3 class="fx-section-title">วัสดุอุปกรณ์และราคาประเมิน</h3>
+    ${p.editMat && !editing ? `<button class="ta-btn ta-btn--secondary ta-btn--sm" id="matEdit"><i data-lucide="calculator"></i>แก้ไขใบประเมิน</button>` : ''}</div>
+  <div class="fx-mat-wrap"><table class="fx-mat"><thead><tr><th>รายการ</th><th class="ta-num">จำนวน</th><th>หน่วย</th><th class="ta-num">ราคา/หน่วย</th><th class="ta-num">รวม (บาท)</th>${editing ? '<th></th>' : ''}</tr></thead><tbody id="matBody">${rows}</tbody></table>
+  ${editing ? `<div class="fx-mat-add"><select class="ta-select" id="matPick"><option value="">เลือกจากราคากลาง…</option>${opts}</select><button class="ta-btn ta-btn--secondary ta-btn--sm" id="matAddCat"><i data-lucide="plus"></i>เพิ่ม</button><button class="ta-btn ta-btn--ghost ta-btn--sm" id="matAddFree"><i data-lucide="pencil"></i>เพิ่มรายการเอง</button></div>` : ''}
+  <dl class="fx-totals" id="matTotals">${totalsHtml(view, c, editing)}</dl></div>
+  ${editing ? `<div class="ta-row" style="justify-content:flex-end;margin-top:10px"><button class="ta-btn ta-btn--ghost" id="matCancel">ยกเลิก</button><button class="ta-btn ta-btn--primary" id="matSave"><i data-lucide="save"></i>บันทึกใบประเมิน</button></div>` : ''}`;
+}
+function totalsHtml(v, c, editing) {
+  return `<dt>ค่าวัสดุ</dt><dd>${money(c.sub)}</dd>
+  <dt>ค่าแรง</dt><dd>${editing ? `<input class="ta-input ta-num" style="height:28px;width:120px;text-align:right;font-family:var(--font-mono)" type="number" min="0" step="0.01" id="matLabor" value="${num(v.labor)}">` : money(c.labor)}</dd>
+  <dt>${editing ? `<label class="ta-check" style="justify-content:flex-end"><input type="checkbox" id="matVat"${v.vat ? ' checked' : ''}>VAT 7%</label>` : 'VAT 7%'}</dt><dd>${v.vat || editing ? money(c.vat) : '-'}</dd>
+  <dt class="is-total">ราคาประเมินรวม</dt><dd>${money(c.total)}</dd>`;
+}
+function panelHtml(t) {
+  const P = S.panel; if (!P) return '';
+  if (P === 'report') {
+    return `<div class="fx-action" id="panel">
+      <div class="fx-action__title"><i data-lucide="megaphone"></i>แจ้งผลการดำเนินงาน / อัปเดตสถานะและบันทึกผล</div>
+      <div class="fx-form-grid fx-form-grid--2">
+        <div class="ta-field">
+          <label class="ta-label" for="pReportStatus">สถานะการดำเนินงานใหม่<span class="ta-req">*</span></label>
+          <select class="ta-select" id="pReportStatus">
+            <option value="done" ${t.status !== 'done' ? 'selected' : ''}>✅ ดำเนินการแล้วเสร็จ (แจ้งซ่อมเสร็จ)</option>
+            <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>🔧 อยู่ระหว่างดำเนินการ / กำลังซ่อมแซม</option>
+            <option value="assigned" ${t.status === 'assigned' ? 'selected' : ''}>📋 รับเรื่องและส่งต่อแผนกช่างแล้ว</option>
+            <option value="wait_approve">📦 รออนุมัติจัดซื้อวัสดุ</option>
+            <option value="closed">🏁 ยืนยันงานเสร็จและปิดงาน</option>
+            <option value="rejected">❌ ยกเลิกคำขอ</option>
+          </select>
+        </div>
+        <div class="ta-field">
+          <label class="ta-label" for="pReportBy">ผู้รายงานผล / ช่างผู้ดำเนินการ<span class="ta-req">*</span></label>
+          <input class="ta-input" id="pReportBy" value="${esc(t.technician || (S.isAdmin ? 'ผู้ดูแลระบบ (admin01)' : S.me.name))}" placeholder="เช่น ผู้ดูแลระบบ (admin01)">
+        </div>
+      </div>
+      <div class="ta-field">
+        <label class="ta-label" for="pNote">สรุปผลการดำเนินงาน / ข้อความแจ้งผู้แจ้ง<span class="ta-req">*</span></label>
+        <textarea class="ta-textarea" id="pNote" style="min-height:85px" placeholder="เช่น ดำเนินการตรวจสอบและแก้ไขเรียบร้อยแล้ว อุปกรณ์สามารถใช้งานได้ปกติ"></textarea>
+      </div>
+      <div class="ta-row" style="justify-content:flex-end">
+        <button class="ta-btn ta-btn--ghost" id="pCancel">ยกเลิก</button>
+        <button class="ta-btn ta-btn--primary" id="pGo"><i data-lucide="send"></i>บันทึกและแจ้งผลการดำเนินงาน</button>
+      </div>
+    </div>`;
+  }
+  const deptSel = d => `<select class="ta-select" id="pDept">${Object.keys(DEPTS).map(k => `<option value="${k}"${k === d ? ' selected' : ''}>${DEPTS[k].name}</option>`).join('')}</select>`;
+  const note = (lbl, req, ph) => `<div class="ta-field"><label class="ta-label" for="pNote">${lbl}${req ? '<span class="ta-req">*</span>' : ''}</label><textarea class="ta-textarea" id="pNote" style="min-height:72px" placeholder="${ph || ''}"></textarea></div>`;
+  const cfg = {
+    assign: ['send', 'รับเรื่องและส่งต่อแผนก', `<div class="fx-form-grid fx-form-grid--2"><div class="ta-field"><label class="ta-label" for="pDept">แผนกที่รับผิดชอบ</label>${deptSel(t.dept)}</div><div class="ta-field"><label class="ta-label" for="pPrio">ความเร่งด่วน</label><select class="ta-select" id="pPrio">${Object.keys(PRIORITY).map(p => `<option value="${p}"${p === t.priority ? ' selected' : ''}>${PRIORITY[p].label}</option>`).join('')}</select></div></div>${note('หมายเหตุถึงแผนก', false, 'เช่น ตรวจแล้วบานพับหลุด ต้องเปลี่ยนใหม่')}`, 'ส่งต่อแผนก'],
+    reject: ['circle-x', 'ยกเลิกคำขอ', note('เหตุผลที่ยกเลิก', true, 'เช่น แจ้งซ้ำกับ MR69-…'), 'ยกเลิกคำขอ'],
+    start: ['hammer', 'รับงานและเริ่มซ่อม', `<div class="ta-field"><label class="ta-label" for="pTech">ช่างผู้รับผิดชอบ<span class="ta-req">*</span></label><input class="ta-input" id="pTech" value="${esc(t.technician || S.me.name)}" placeholder="ชื่อช่าง"></div>${note('หมายเหตุ', false, 'เช่น เข้าตรวจหน้างานบ่ายนี้')}`, 'เริ่มซ่อม'],
+    request: ['shopping-cart', 'ขออนุมัติจัดซื้อวัสดุ', `<div class="ta-alert ta-alert--info"><i data-lucide="info"></i><div>ราคาประเมินรวม <b class="ta-mono">${baht(calc(t).total)}</b> จาก ${(t.materials || []).length} รายการ — ตรวจใบประเมินด้านบนให้ครบก่อนส่ง</div></div>${note('เหตุผลการจัดซื้อ', false, 'เช่น ลูกบิดเดิมชำรุด ซ่อมไม่ได้')}`, 'ส่งขออนุมัติ'],
+    approve: ['file-check', 'อนุมัติจัดซื้อวัสดุ', `<div class="ta-alert ta-alert--info"><i data-lucide="info"></i><div>อนุมัติวงเงินประเมิน <b class="ta-mono">${baht(calc(t).total)}</b></div></div>${note('หมายเหตุ', false, 'เช่น ให้จัดซื้อผ่านพัสดุภายในวันนี้')}`, 'อนุมัติจัดซื้อ'],
+    deny: ['undo-2', 'ไม่อนุมัติจัดซื้อ', note('เหตุผล', true, 'เช่น ใช้อะไหล่ในคลังแทน'), 'ส่งกลับให้ช่าง'],
+    received: ['package-check', 'ได้รับวัสดุแล้ว', note('หมายเหตุ', false, 'เช่น ได้รับของครบ เริ่มซ่อมพรุ่งนี้เช้า'), 'บันทึกและซ่อมต่อ'],
+    done: ['circle-check', 'แจ้งซ่อมเสร็จ', note('สรุปผลการซ่อม', true, 'เช่น เปลี่ยนลูกบิดใหม่ ทดสอบเปิดปิดแล้วใช้งานได้ปกติ'), 'แจ้งซ่อมเสร็จ'],
+    reopen: ['rotate-ccw', 'แจ้งว่ายังไม่เรียบร้อย', note('สิ่งที่ยังมีปัญหา', true, 'เช่น ประตูยังปิดไม่สนิท'), 'ส่งกลับให้ช่าง'],
+    close: ['check-check', 'ยืนยันงานเสร็จและปิดงาน', `<div class="ta-field"><span class="ta-label">ความพึงพอใจ</span><div class="fx-stars" id="pStars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="fx-star${n <= 5 ? ' is-on' : ''}" data-star="${n}" aria-label="${n} ดาว"><i data-lucide="star"></i></button>`).join('')}</div></div>${note('ความคิดเห็น', false, 'ไม่บังคับ')}`, 'ปิดงาน']
+  }[P];
+  if (!cfg) return '';
+  return `<div class="fx-action" id="panel"><div class="fx-action__title"><i data-lucide="${cfg[0]}"></i>${cfg[1]}</div>${cfg[2]}<div class="ta-row" style="justify-content:flex-end"><button class="ta-btn ta-btn--ghost" id="pCancel">ยกเลิก</button><button class="ta-btn ${P === 'reject' ? 'ta-btn--danger' : 'ta-btn--primary'}" id="pGo">${cfg[3]}</button></div></div>`;
+}
+function renderModal() {
+  const t = cur(); const root = $('#modalRoot');
+  if (!t) {
+    if ($('#ov')) closeModal();
+    else { root.innerHTML = ''; unlockBackground(); }
+    return;
+  }
+  const isFirstOpen = !$('#ov');
+  if (isFirstOpen) lockBackground();
+  const keepScroll = $('.fx-modal .ta-modal__body'); const sc = keepScroll ? keepScroll.scrollTop : 0;
+  const active = document.activeElement && document.activeElement.closest('#modalRoot') ? document.activeElement : null;
+  if (active && (active.matches('input, textarea, select'))) return; // don't clobber typing; snapshot will show on next action
+  const p = perms(t); const c = catOf(t.cat); const acts = actionsFor(t); const img = safeImg(t.photo);
+  root.innerHTML = `<div class="ta-overlay" id="ov"><div class="ta-modal fx-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="ta-modal__header"><div style="min-width:0"><div class="ta-row"><span class="fx-code">${esc(t.code)}</span>${badge(t.status)}${prioBadge(t.priority)}</div><h2 class="ta-modal__title" id="mTitle" style="margin-top:6px">${esc(t.title)}</h2>
+    <div class="fx-meta-line"><i data-lucide="map-pin"></i>${esc(locText(t))}<span>·</span><i data-lucide="${c.icon}"></i>${esc(c.name)}</div></div>
+    <button class="ta-btn ta-btn--ghost ta-btn--icon" id="mClose" aria-label="ปิด"><i data-lucide="x"></i></button></div>
+  <div class="ta-modal__body"><div class="fx-detail"><div>
+    ${stepsBar(t)}
+    ${t.status === 'rejected' ? `<div class="ta-alert ta-alert--danger" style="margin-bottom:16px"><i data-lucide="circle-x"></i><div><div class="ta-alert__title">คำขอนี้ถูกยกเลิก</div>${esc(lastNote(t, 'rejected'))}</div></div>` : ''}
+    ${t.status === 'done' && p.own ? `<div class="ta-alert ta-alert--success" style="margin-bottom:16px"><i data-lucide="circle-check"></i><div><div class="ta-alert__title">ช่างแจ้งว่าซ่อมเสร็จแล้ว</div>ตรวจผลงาน แล้วกด "ยืนยันงานเสร็จ ปิดงาน" ด้านล่าง</div></div>` : ''}
+    <h3 class="fx-section-title" style="margin-bottom:6px">รายละเอียด</h3>
+    <p class="fx-desc">${t.detail ? esc(t.detail) : '<span class="ta-subtle">ไม่ได้ระบุรายละเอียด</span>'}</p>
+    ${img ? `<img class="fx-photo-lg" style="margin-top:12px" src="${img}" alt="รูปประกอบการแจ้งซ่อม">` : ''}
+    ${matSection(t, p)}
+    ${panelHtml(t)}
+  </div><div class="ta-stack">
+    <div class="ta-card"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="info"></i>Request info</span></div><div class="ta-card__body"><dl class="ta-kv">
+      <dt>ผู้แจ้ง</dt><dd>${esc(t.reporterName)}</dd>
+      ${t.studentId ? `<dt>รหัสนักเรียน</dt><dd class="ta-mono"><span class="fx-student-badge"><i data-lucide="id-card" style="width:12px;height:12px"></i>${esc(t.studentId)}</span>${t.studentClass ? ' · ' + esc(t.studentClass) : ''}</dd>` : ''}
+      ${t.reporterPhone ? `<dt>ติดต่อ</dt><dd class="ta-mono">${esc(t.reporterPhone)}</dd>` : ''}
+      <dt>แจ้งเมื่อ</dt><dd>${fmtDate(t.createdAt)}</dd><dt>แผนก</dt><dd>${esc(deptName(t.dept))}</dd>
+      <dt>ช่าง</dt><dd>${esc(t.technician || '-')}</dd><dt>ราคาประเมิน</dt><dd class="ta-mono">${baht(calc(t).total)}</dd>
+      ${t.rating ? `<dt>ความพึงพอใจ</dt><dd>${num(t.rating)}/5</dd>` : ''}</dl></div></div>
+    <div class="ta-card"><div class="ta-card__header"><span class="ta-overline"><i data-lucide="history"></i>Timeline</span></div><div class="ta-card__body"><ol class="fx-timeline">
+      ${(t.history || []).slice().reverse().map(h => { const tone = (STATUS[h.s] || {}).tone || 'primary'; return `<li class="fx-tl"><span class="ta-dot ta-dot--${h.s === 'estimate' ? 'info' : tone || 'primary'}"></span><div><div class="fx-tl__text">${esc(h.text)}</div><div class="fx-tl__meta">${fmtDate(h.t)} · ${esc(h.by)}</div>${h.note ? `<div class="fx-tl__note">${esc(h.note)}</div>` : ''}</div></li>`; }).join('')}
+    </ol></div></div>
+  </div></div></div>
+  <div class="ta-modal__footer">${acts.length && !S.panel ? acts.map(a => `<button class="ta-btn ta-btn--${a[1]}" data-act="${a[0]}"><i data-lucide="${a[2]}"></i>${a[3]}</button>`).join('') : `<span class="ta-help" style="margin-right:auto">${S.panel ? 'กรอกข้อมูลด้านบนแล้วกดยืนยัน' : waitingText(t)}</span><button class="ta-btn ta-btn--secondary" id="mClose2">ปิดหน้าต่าง</button>`}</div>
+  </div></div>`;
+  icons(); bindModal(t);
+  const b = $('.fx-modal .ta-modal__body'); if (b) b.scrollTop = sc;
+}
+function lastNote(t, s) { const h = (t.history || []).filter(x => x.s === s).pop(); return h ? h.note : ''; }
+function waitingText(t) {
+  return { new: 'รองานอาคารสถานที่ตรวจสอบ', assigned: 'รอ' + deptName(t.dept) + 'รับงาน', in_progress: 'ช่างกำลังดำเนินการ', wait_approve: 'รองานอาคารสถานที่อนุมัติจัดซื้อ', purchasing: 'อยู่ระหว่างจัดซื้อวัสดุ', done: 'รอผู้แจ้งยืนยันผลงาน', closed: 'งานนี้ปิดแล้ว', rejected: 'คำขอนี้ถูกยกเลิก' }[t.status] || '';
+}
+function bindModal(t) {
+  const close = () => closeModal();
+  $('#mClose').onclick = close; const c2 = $('#mClose2'); if (c2) c2.onclick = close;
+  $('#ov').addEventListener('mousedown', e => { if (e.target.id === 'ov') close(); });
+  $$('[data-act]').forEach(b => b.onclick = () => {
+    if (b.dataset.act === 'request' && !(t.materials || []).length) { toast({ title: 'ยังไม่มีรายการวัสดุ', text: 'เพิ่มรายการในใบประเมินก่อนขออนุมัติจัดซื้อ', tone: 'danger', timeout: 4000 }); S.draftMat = { materials: [], labor: num(t.labor), vat: !!t.vat }; renderModal(); return; }
+    S.panel = b.dataset.act; renderModal(); const pn = $('#panel'); pn && pn.scrollIntoView({ block: 'nearest' }); const f = $('#panel textarea, #panel input'); f && f.focus({ preventScroll: true });
+  });
+  // panel
+  if (S.panel) {
+    let stars = 5;
+    $$('[data-star]').forEach(s => s.onclick = () => { stars = +s.dataset.star; $$('[data-star]').forEach(x => x.classList.toggle('is-on', +x.dataset.star <= stars)); });
+    $('#pCancel').onclick = () => { S.panel = null; renderModal(); };
+    $('#pGo').onclick = () => doAction(t, S.panel, stars);
+  }
+  // materials
+  const me = $('#matEdit'); if (me) me.onclick = () => { S.draftMat = { materials: (t.materials || []).map(m => Object.assign({}, m)), labor: num(t.labor), vat: !!t.vat }; renderModal(); };
+  if (S.draftMat) bindMat(t);
+}
+function bindMat(t) {
+  const D = S.draftMat;
+  const refresh = () => { const c = calc(D); $('#matTotals').innerHTML = totalsHtml(D, c, true); bindTotals(); $$('#matBody tr[data-mi]').forEach(tr => { const m = D.materials[+tr.dataset.mi]; $('[data-line]', tr).textContent = money(num(m.qty) * num(m.price)); }); };
+  const bindTotals = () => { $('#matLabor').oninput = e => { D.labor = num(e.target.value); const c = calc(D); updTotalsOnly(c); }; $('#matVat').onchange = e => { D.vat = e.target.checked; refresh(); }; };
+  const updTotalsOnly = c => { const dds = $$('#matTotals dd'); dds[0].textContent = money(c.sub); dds[2].textContent = money(c.vat); dds[3].textContent = money(c.total); };
+  $$('#matBody [data-mk]').forEach(inp => inp.oninput = () => { const m = D.materials[+inp.closest('tr').dataset.mi]; const k = inp.dataset.mk; m[k] = (k === 'qty' || k === 'price') ? num(inp.value) : inp.value; const tr = inp.closest('tr'); $('[data-line]', tr).textContent = money(num(m.qty) * num(m.price)); updTotalsOnly(calc(D)); });
+  $$('[data-mdel]').forEach(b => b.onclick = () => { D.materials.splice(+b.dataset.mdel, 1); renderModalForce(); });
+  $('#matAddCat').onclick = () => { const id = $('#matPick').value; const m = S.catalog.find(x => x.id === id); if (!m) { toast({ title: 'เลือกรายการจากราคากลางก่อน', timeout: 3000 }); return; } const ex = D.materials.find(x => x.ref === m.id); if (ex) ex.qty = num(ex.qty) + 1; else D.materials.push({ ref: m.id, name: m.name, unit: m.unit, qty: 1, price: num(m.price) }); renderModalForce(); };
+  $('#matAddFree').onclick = () => { D.materials.push({ ref: '', name: '', unit: 'ชิ้น', qty: 1, price: 0 }); renderModalForce(); const L = $$('#matBody [data-mk="name"]'); L.length && L[L.length - 1].focus(); };
+  $('#matCancel').onclick = () => { S.draftMat = null; renderModalForce(); };
+  $('#matSave').onclick = async () => {
+    const mats = D.materials.filter(m => String(m.name).trim()).map(m => ({ ref: m.ref || '', name: String(m.name).trim(), unit: String(m.unit || '').trim(), qty: num(m.qty), price: num(m.price) }));
+    const c = calc({ materials: mats, labor: D.labor, vat: D.vat });
+    const h = { t: (() => { const x = Date.now(); S.mine.add(x); return x; })(), s: 'estimate', by: actorName(), role: roleKind(), text: 'ปรับปรุงใบประเมิน ' + baht(c.total), note: mats.map(m => `${m.name} ×${m.qty}`).join(', ') };
+    try { await Repo.update(t.id, { materials: mats, labor: num(D.labor), vat: !!D.vat, history: (t.history || []).concat([h]) }); S.draftMat = null; toast({ title: 'บันทึกใบประเมินแล้ว', text: 'ราคาประเมินรวม ' + baht(c.total), tone: 'success' }); renderModalForce(); }
+    catch (e) { writeError(e); }
+  };
+  bindTotals();
+}
+function renderModalForce() { if (document.activeElement) document.activeElement.blur(); renderModal(); }
+async function doAction(t, act, stars) {
+  const noteEl = $('#pNote'); const note = noteEl ? noteEl.value.trim() : '';
+  const needNote = ['reject', 'deny', 'done', 'reopen', 'report'].includes(act);
+  if (needNote && !note) {
+    if (noteEl) {
+      noteEl.setAttribute('aria-invalid', 'true');
+      noteEl.focus();
+    }
+    toast({ title: act === 'report' ? 'กรุณากรอกสรุปผลการดำเนินงาน' : 'กรอกหมายเหตุก่อน', tone: 'danger', timeout: 3000 });
+    return;
+  }
+  const now = Date.now(); S.mine.add(now); const by = actorName(); const role = roleKind();
+  let patch = {}, s, text;
+
+  if (act === 'report') {
+    const newSt = $('#pReportStatus') ? $('#pReportStatus').value : 'done';
+    const reportBy = ($('#pReportBy') ? $('#pReportBy').value : '').trim() || (S.isAdmin ? 'ผู้ดูแลระบบ (admin01)' : S.me.name);
+    s = newSt;
+    text = 'แจ้งผลการดำเนินงาน: ' + (STATUS[newSt] ? STATUS[newSt].label : 'อัปเดตสถานะ');
+    patch = { status: s, technician: reportBy };
+    if (newSt === 'closed') patch.rating = stars || 5;
+    patch.history = (t.history || []).concat([{
+      t: now,
+      s,
+      by: reportBy,
+      role: S.isAdmin ? 'admin' : role,
+      text,
+      note
+    }]);
+
+    const btn = $('#pGo');
+    if (btn) btn.disabled = true;
+    try {
+      await Repo.update(t.id, patch);
+      S.panel = null;
+      toast({
+        title: 'แจ้งผลการดำเนินงานสำเร็จ 📢',
+        text: `${t.code} · สถานะ "${STATUS[newSt] ? STATUS[newSt].label : newSt}" บันทึกผลเรียบร้อยแล้ว`,
+        tone: 'success'
+      });
+      renderModalForce();
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      writeError(e);
+    }
+    return;
+  }
+
+  if (act === 'assign') { const d = $('#pDept').value; patch = { dept: d, priority: $('#pPrio').value }; s = 'assigned'; text = (t.status === 'assigned' ? 'เปลี่ยนผู้รับผิดชอบเป็น ' : 'รับเรื่องและส่งต่อ ') + deptName(d); }
+  if (act === 'reject') { s = 'rejected'; text = 'ยกเลิกคำขอแจ้งซ่อม'; }
+  if (act === 'start') { const tech = $('#pTech').value.trim(); if (!tech) { $('#pTech').setAttribute('aria-invalid', 'true'); $('#pTech').focus(); return; } patch = { technician: tech }; s = 'in_progress'; text = 'ช่างรับงานและเริ่มซ่อม'; }
+  if (act === 'request') { s = 'wait_approve'; text = 'ขออนุมัติจัดซื้อวัสดุ ' + baht(calc(t).total); }
+  if (act === 'approve') { s = 'purchasing'; text = 'อนุมัติจัดซื้อวัสดุแล้ว'; }
+  if (act === 'deny') { s = 'in_progress'; text = 'ไม่อนุมัติจัดซื้อ ส่งกลับให้ช่าง'; }
+  if (act === 'received') { s = 'in_progress'; text = 'ได้รับวัสดุแล้ว ดำเนินการซ่อมต่อ'; }
+  if (act === 'done') { s = 'done'; text = 'ซ่อมเสร็จเรียบร้อย'; }
+  if (act === 'reopen') { s = 'in_progress'; text = 'ผู้แจ้งแจ้งว่ายังไม่เรียบร้อย'; }
+  if (act === 'close') { s = 'closed'; text = 'ยืนยันงานเสร็จและปิดงาน'; patch.rating = stars || 0; }
+  patch.status = s; patch.history = (t.history || []).concat([{ t: now, s, by, role, text, note }]);
+  const btn = $('#pGo'); btn.disabled = true;
+  try { await Repo.update(t.id, patch); S.panel = null; toast({ title: text, text: t.code + ' · แจ้งผู้เกี่ยวข้องแล้ว', tone: 'success' }); renderModalForce(); }
+  catch (e) { btn.disabled = false; writeError(e); }
+}
+
+/* ================= demo data (local mode only) ================= */
+function demoTickets(now) {
+  const H = 3600e3, D = 24 * H;
+  const mk = (code, o) => Object.assign({ id: code, code, detail: '', floor: '', reporterPhone: '', photo: '', technician: '', materials: [], labor: 0, vat: false, rating: 0, priority: 'normal', reporterId: 'demo-user', studentId: '', studentClass: '' }, o);
+  return [
+    mk('MR69-1102-A7KQ', { title: 'ประตูห้องประชุมปิดไม่สนิท ลูกบิดหลวม', detail: 'ลูกบิดประตูหลวม หมุนแล้วไม่ล็อก บานประตูตกลงมาเสียดพื้น', cat: 'door', dept: 'building', building: 'อาคาร 1 สำนักงาน', floor: '2', room: 'ห้องประชุม 201', reporterName: 'นายกิตติศักดิ์ พัฒนเดช', reporterPhone: '081-234-5678', studentId: '66201010041', studentClass: 'ปวช.2 ช่างยนต์ (กลุ่ม 1)', reporterId: '66201010041', status: 'new', createdAt: now - 2 * H, updatedAt: now - 2 * H,
+      history: [{ t: now - 2 * H, s: 'new', by: 'นายกิตติศักดิ์ พัฒนเดช (รหัส: 66201010041)', role: 'reporter', text: 'แจ้งซ่อมใหม่ · รหัสนักศึกษา 66201010041', note: '' }] }),
+    mk('MR69-1102-B3MD', { title: 'หลอดไฟทางเดินดับ 3 ดวง', cat: 'electric', dept: 'elec', building: 'อาคาร 2 เรียนรวม', floor: '3', room: 'ทางเดินหน้าห้อง 305', priority: 'high', reporterName: 'น.ส.พิมพ์ชนก แก้วมณี', reporterPhone: '089-876-5432', studentId: '65302010015', studentClass: 'ปวส.1 การบัญชี (กลุ่ม 2)', reporterId: '65302010015', status: 'assigned', createdAt: now - 6 * H, updatedAt: now - 4 * H,
+      history: [{ t: now - 6 * H, s: 'new', by: 'น.ส.พิมพ์ชนก แก้วมณี (รหัส: 65302010015)', role: 'reporter', text: 'แจ้งซ่อมใหม่ · รหัสนักศึกษา 65302010015', note: '' }, { t: now - 4 * H, s: 'assigned', by: 'งานอาคารสถานที่', role: 'facility', text: 'รับเรื่องและส่งต่อ แผนกไฟฟ้า', note: 'ทางเดินมืด ช่วงเย็นมีนักศึกษาใช้เยอะ' }] }),
+    mk('MR69-1101-C9PX', { title: 'ก๊อกน้ำอ่างล้างหน้ารั่วซึม', detail: 'น้ำหยดตลอดเวลา ปิดสุดแล้วยังไม่หยุด', cat: 'plumbing', dept: 'plumb', building: 'อาคาร 3 ปฏิบัติการ', floor: '1', room: 'ห้องน้ำหญิง', reporterName: 'วิไลวรรณ ทองดี', status: 'in_progress', technician: 'ช่างสมศักดิ์', createdAt: now - 1.2 * D, updatedAt: now - 3 * H,
+      materials: [{ ref: 'c19', name: 'ก๊อกน้ำอ่างล้างหน้า', unit: 'ตัว', qty: 1, price: 380 }, { ref: 'c20', name: 'สายน้ำดี 16 นิ้ว', unit: 'เส้น', qty: 1, price: 90 }, { ref: 'c26', name: 'เทปพันเกลียว', unit: 'ม้วน', qty: 1, price: 15 }], labor: 200,
+      history: [{ t: now - 1.2 * D, s: 'new', by: 'วิไลวรรณ ทองดี', role: 'reporter', text: 'แจ้งซ่อมใหม่', note: '' }, { t: now - 1 * D, s: 'assigned', by: 'งานอาคารสถานที่', role: 'facility', text: 'รับเรื่องและส่งต่อ แผนกประปา', note: '' }, { t: now - 5 * H, s: 'in_progress', by: 'ช่างสมศักดิ์', role: 'tech', text: 'ช่างรับงานและเริ่มซ่อม', note: '' }, { t: now - 3 * H, s: 'estimate', by: 'ช่างสมศักดิ์', role: 'tech', text: 'ปรับปรุงใบประเมิน ฿685', note: 'ก๊อกน้ำอ่างล้างหน้า ×1, สายน้ำดี 16 นิ้ว ×1, เทปพันเกลียว ×1' }] }),
+    mk('MR69-1031-D2HT', { title: 'แอร์ไม่เย็น มีน้ำหยด', detail: 'เปิดแล้วมีแต่ลม น้ำหยดจากตัวเครื่องลงโต๊ะ', cat: 'aircon', dept: 'hvac', building: 'อาคาร 1 สำนักงาน', floor: '4', room: 'ห้องการเงิน 402', priority: 'high', reporterName: 'ประภาพร มั่นคง', status: 'wait_approve', technician: 'ช่างวีระ', createdAt: now - 2.5 * D, updatedAt: now - 8 * H,
+      materials: [{ ref: 'c27', name: 'น้ำยาแอร์ R32', unit: 'กก.', qty: 2, price: 450 }, { ref: 'c28', name: 'คาปาซิเตอร์แอร์ 35uF', unit: 'ตัว', qty: 1, price: 280 }, { ref: 'c30', name: 'ล้างแอร์ (ต่อเครื่อง)', unit: 'เครื่อง', qty: 1, price: 600 }], labor: 500, vat: true,
+      history: [{ t: now - 2.5 * D, s: 'new', by: 'ประภาพร มั่นคง', role: 'reporter', text: 'แจ้งซ่อมใหม่', note: '' }, { t: now - 2.3 * D, s: 'assigned', by: 'งานอาคารสถานที่', role: 'facility', text: 'รับเรื่องและส่งต่อ แผนกเครื่องปรับอากาศ', note: '' }, { t: now - 1.5 * D, s: 'in_progress', by: 'ช่างวีระ', role: 'tech', text: 'ช่างรับงานและเริ่มซ่อม', note: 'ตรวจแล้วน้ำยาขาด คาปาซิเตอร์เสื่อม' }, { t: now - 8 * H, s: 'wait_approve', by: 'ช่างวีระ', role: 'tech', text: 'ขออนุมัติจัดซื้อวัสดุ ฿2,439.60', note: 'ต้องเติมน้ำยาและเปลี่ยนคาปาซิเตอร์' }] }),
+    mk('MR69-1030-E5RW', { title: 'เก้าอี้ห้องเรียนขาหัก 4 ตัว', cat: 'furniture', dept: 'building', building: 'อาคาร 2 เรียนรวม', floor: '2', room: 'ห้อง 204', reporterName: 'อนุชา พรหมมา', status: 'done', technician: 'ช่างประสิทธิ์', createdAt: now - 4 * D, updatedAt: now - 5 * H,
+      materials: [{ ref: 'c9', name: 'สกรูพร้อมพุก (50 ตัว)', unit: 'ถุง', qty: 1, price: 60 }], labor: 300,
+      history: [{ t: now - 4 * D, s: 'new', by: 'อนุชา พรหมมา', role: 'reporter', text: 'แจ้งซ่อมใหม่', note: '' }, { t: now - 3.8 * D, s: 'assigned', by: 'งานอาคารสถานที่', role: 'facility', text: 'รับเรื่องและส่งต่อ งานอาคารสถานที่', note: '' }, { t: now - 2 * D, s: 'in_progress', by: 'ช่างประสิทธิ์', role: 'tech', text: 'ช่างรับงานและเริ่มซ่อม', note: '' }, { t: now - 5 * H, s: 'done', by: 'ช่างประสิทธิ์', role: 'tech', text: 'ซ่อมเสร็จเรียบร้อย', note: 'เชื่อมขาเก้าอี้และขันสกรูใหม่ครบ 4 ตัว' }] }),
+    mk('MR69-1025-F8NB', { title: 'โปรเจกเตอร์ภาพไม่ขึ้น', cat: 'it', dept: 'it', building: 'อาคาร 4 หอประชุม', floor: '1', room: 'หอประชุมใหญ่', priority: 'urgent', reporterName: 'กิตติศักดิ์ วงศ์ใหญ่', status: 'closed', technician: 'ช่างณัฐ', rating: 5, createdAt: now - 8 * D, updatedAt: now - 6 * D,
+      materials: [{ ref: 'c35', name: 'สาย HDMI 3 ม.', unit: 'เส้น', qty: 1, price: 290 }],
+      history: [{ t: now - 8 * D, s: 'new', by: 'กิตติศักดิ์ วงศ์ใหญ่', role: 'reporter', text: 'แจ้งซ่อมใหม่', note: '' }, { t: now - 7.9 * D, s: 'assigned', by: 'งานอาคารสถานที่', role: 'facility', text: 'รับเรื่องและส่งต่อ แผนก IT และโสตฯ', note: '' }, { t: now - 7.8 * D, s: 'in_progress', by: 'ช่างณัฐ', role: 'tech', text: 'ช่างรับงานและเริ่มซ่อม', note: '' }, { t: now - 7.5 * D, s: 'done', by: 'ช่างณัฐ', role: 'tech', text: 'ซ่อมเสร็จเรียบร้อย', note: 'สาย HDMI ชำรุด เปลี่ยนเส้นใหม่' }, { t: now - 6 * D, s: 'closed', by: 'กิตติศักดิ์ วงศ์ใหญ่', role: 'reporter', text: 'ยืนยันงานเสร็จและปิดงาน', note: 'ใช้งานได้ปกติ ขอบคุณครับ' }] })
+  ];
+}
+window.__fxDemo = demoTickets;
+
+/* ================= boot ================= */
+const rs = $('#roleSel');
+rs.innerHTML = ROLE_OPTIONS.map(o => `<option value="${o[0]}"${o[0] === S.role ? ' selected' : ''}>${o[1]}</option>`).join('');
+rs.addEventListener('change', () => { S.role = rs.value; lsSet('fx-role', S.role); S.filter = 'all'; closeModal(); updateBell(); location.hash = roleKind() === 'tech' ? 'mywork' : 'dashboard'; route(); });
+$('#q').addEventListener('input', e => { S.q = e.target.value; if (!['tickets', 'mywork', 'approvals'].includes(S.view)) { location.hash = roleKind() === 'tech' ? 'mywork' : 'tickets'; } else render(); setTimeout(() => $('#q').focus(), 0); });
+$('#bell').addEventListener('click', e => { e.stopPropagation(); if ($('#popRoot').innerHTML) closePop(); else openPop(); });
+document.addEventListener('click', e => {
+  if ($('#popRoot').innerHTML && !e.target.closest('.fx-pop') && !e.target.closest('#bell')) closePop();
+  const o = e.target.closest('.fx-pop [data-open]'); if (o) { e.preventDefault(); closePop(); openTicket(o.dataset.open); }
+  if ($('#app').classList.contains('is-nav-open') && !e.target.closest('.ta-sidebar') && !e.target.closest('[data-sidebar-toggle]')) $('#app').classList.remove('is-nav-open');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.openId) closeModal(); closePop(); if ($('#loginRoot').innerHTML) closeLoginModal(); if ($('#profileRoot').innerHTML) closeProfileModal(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-theme-toggle]')) setTimeout(themeIcon, 0); });
+function themeIcon() { const b = $('[data-theme-toggle]'); const dark = document.documentElement.getAttribute('data-theme') === 'dark'; b.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}"></i>`; icons(); }
+window.addEventListener('hashchange', route);
+themeIcon(); setMode(); route();
+Repo.init().then(() => {
+  route();
+  if (!S.isLoggedIn) {
+    setTimeout(() => openLoginModal(true), 350);
+  }
+});
+})();
+</script>
+</body>
+</html>
